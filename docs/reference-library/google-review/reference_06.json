@@ -1,0 +1,145 @@
+{
+ "style": "The style is 2D animation with medium-weight black outlines and flat colors. Backgrounds are dark, grimy, and textured to create a horror atmosphere. Character proportions are mostly realistic with slightly exaggerated facial features for expression.",
+ "characters": [
+  {
+   "role": "thug",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "black, medium length",
+   "face": "thick black moustache",
+   "clothes": "purple button-down shirt, brown trousers, black belt",
+   "wears_or_carries": "none",
+   "mood": "angry and determined"
+  },
+  {
+   "role": "thug",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "black goatee and stubble",
+   "clothes": "black button-down shirt, brown trousers, black belt",
+   "wears_or_carries": "silver wristwatch with black strap, silver necklace, combat knife",
+   "mood": "tense and aggressive"
+  },
+  {
+   "role": "assistant",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "dark",
+   "hair": "short black hair",
+   "face": "none",
+   "clothes": "tan polo shirt, black trousers",
+   "wears_or_carries": "olive green medical suitcase",
+   "mood": "neutral"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "old",
+   "build": "fat",
+   "skin": "wheatish",
+   "hair": "bald on top with brown hair on sides",
+   "face": "thick brown moustache",
+   "clothes": "pinkish-brown polo shirt",
+   "wears_or_carries": "none",
+   "mood": "concerned"
+  },
+  {
+   "role": "vampiric ghost",
+   "gender": "man",
+   "age": "old",
+   "build": "thin",
+   "skin": "pale ghostly",
+   "hair": "messy white hair and moustache",
+   "face": "long fangs, glowing yellow eyes, forehead wound",
+   "clothes": "torn purple shirt with bloodstains, white dhoti",
+   "wears_or_carries": "none",
+   "mood": "menacing"
+  },
+  {
+   "role": "zombie villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "pale ghostly",
+   "hair": "short black hair",
+   "face": "black eyes, exposed teeth",
+   "clothes": "torn blue shirt with bloodstains, white dhoti",
+   "wears_or_carries": "none",
+   "mood": "vacant and menacing"
+  },
+  {
+   "role": "shadow ghost",
+   "gender": "other",
+   "age": "adult",
+   "build": "tall and thin",
+   "skin": "black",
+   "hair": "none",
+   "face": "glowing white eyes",
+   "clothes": "long, hooded black tattered robes",
+   "wears_or_carries": "none",
+   "mood": "eerie"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "grimy interior",
+   "where": "indoor",
+   "time": "night",
+   "description": "A dark room with textured grey and black walls that look dirty or damp. The floor is dark and the lighting is dim.",
+   "things_in_it": [
+    "textured walls",
+    "dark floor"
+   ]
+  },
+  {
+   "name": "foggy ruins",
+   "where": "outdoor",
+   "time": "night",
+   "description": "An outdoor area filled with thick grey mist or smoke. Piles of human bones and skulls are scattered on the ground.",
+   "things_in_it": [
+    "mist",
+    "piles of bones",
+    "skulls"
+   ]
+  },
+  {
+   "name": "stormy landscape",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A dark night sky filled with swirling grey and black clouds. Silhouettes of palm trees are visible, bending in the wind.",
+   "things_in_it": [
+    "storm clouds",
+    "palm trees"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "medical suitcase",
+   "look": "A rectangular olive green case with a black metal handle and a white circular emblem.",
+   "moves": "none"
+  },
+  {
+   "name": "combat knife",
+   "look": "A silver metal blade with a serrated edge and a black handle.",
+   "moves": "none"
+  },
+  {
+   "name": "bone pile",
+   "look": "A heap of off-white human skeletal remains, including skulls and long bones.",
+   "moves": "none"
+  },
+  {
+   "name": "wristwatch",
+   "look": "A round silver-faced watch with a black leather strap.",
+   "moves": "none"
+  }
+ ]
+}

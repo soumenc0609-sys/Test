@@ -1,0 +1,211 @@
+{
+ "style": "2D digital cartoon animation style with clean black outlines of medium thickness and soft gradient cell shading. Characters have expressive faces with moderately exaggerated head-to-body proportions. The color palette features warm tropical and earthy tones including leafy greens, ochre yellows, terracotta, and soft blues, set against painterly textured backgrounds with atmospheric lighting.",
+ "characters": [
+  {
+   "role": "tea stall shopkeeper",
+   "gender": "man",
+   "age": "adult",
+   "build": "fat",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thick black mustache, stern thick eyebrows",
+   "clothes": "yellowish-beige short-sleeved kurta, green patterned lungi",
+   "wears_or_carries": "none",
+   "mood": "stern and dominant"
+  },
+  {
+   "role": "elderly villager",
+   "gender": "man",
+   "age": "old",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "white hair and full white beard",
+   "face": "wrinkles around eyes",
+   "clothes": "light grey tunic, white dhoti",
+   "wears_or_carries": "small clay tea cup",
+   "mood": "attentive and wide-eyed"
+  },
+  {
+   "role": "confident speech maker",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thin black mustache",
+   "clothes": "light yellow tunic shirt, green plaid lungi",
+   "wears_or_carries": "brown flip-flops",
+   "mood": "passionate and theatrical"
+  },
+  {
+   "role": "mischievous storyteller",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "messy black hair",
+   "face": "thin mustache, cunning smile",
+   "clothes": "faded blue kurta, white grid pyjamas",
+   "wears_or_carries": "none",
+   "mood": "clever and amused"
+  },
+  {
+   "role": "gullible villager listener",
+   "gender": "man",
+   "age": "adult",
+   "build": "fat",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "round face, wide innocent eyes",
+   "clothes": "green polo shirt, brown plaid lungi",
+   "wears_or_carries": "none",
+   "mood": "curious and easily impressed"
+  },
+  {
+   "role": "village elder in cap",
+   "gender": "man",
+   "age": "old",
+   "build": "plump",
+   "skin": "brown",
+   "hair": "short black and grey hair",
+   "face": "black mustache",
+   "clothes": "brownish-orange kurta, white dhoti",
+   "wears_or_carries": "white embroidered Islamic prayer cap",
+   "mood": "laughing heartily"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "black hair tied in a bun",
+   "face": "red bindi on forehead",
+   "clothes": "yellow saree with green border and blue blouse",
+   "wears_or_carries": "bangles",
+   "mood": "smiling and entertained"
+  },
+  {
+   "role": "old man with umbrella",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "fair",
+   "hair": "short white hair",
+   "face": "white mustache, laughing eyes",
+   "clothes": "light blue short-sleeved shirt, white dhoti",
+   "wears_or_carries": "black umbrella with curved handle",
+   "mood": "giggling and cheerful"
+  },
+  {
+   "role": "sweets owner / farmer",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "curly short black hair",
+   "face": "small mustache, gentle expression",
+   "clothes": "white kurta, green plaid lungi",
+   "wears_or_carries": "brown sandals",
+   "mood": "content and secretive"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "rural tea stall shelter",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Thatch-roofed wooden structure open to lush green paddy fields and mud houses. Sun glows warmly over green fields in the background.",
+   "things_in_it": [
+    "thatch roof",
+    "wooden counter",
+    "wooden benches",
+    "shelves with spice jars",
+    "gas stove",
+    "paddy field background"
+   ]
+  },
+  {
+   "name": "village square under banyan tree",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Open dirt ground shaded by a massive banyan tree with hanging aerial roots. Surroundings feature mud houses with thatch and tile roofs, bamboo fences, and distant green trees under a warm sky.",
+   "things_in_it": [
+    "banyan tree",
+    "mud huts",
+    "bamboo fence",
+    "dirt path"
+   ]
+  },
+  {
+   "name": "clay mud hut room",
+   "where": "indoor",
+   "time": "night",
+   "description": "Dimly lit room inside a mud hut with textured brown walls, a wooden plank door, a barred window showing the night sky and full moon, and straw scattered over the earthen floor.",
+   "things_in_it": [
+    "wooden door",
+    "barred window",
+    "small wooden table",
+    "hurricane lantern",
+    "straw ground",
+    "broken pottery"
+   ]
+  },
+  {
+   "name": "wooden barn storage",
+   "where": "indoor",
+   "time": "evening",
+   "description": "Dark wooden barn with open double doors showing a sunset view over the village path outside. Cobwebs cover the corners and pitchforks lean against dark wooden walls.",
+   "things_in_it": [
+    "wooden barn door",
+    "cobwebs",
+    "pitchfork",
+    "straw on floor",
+    "clay pot with sweets"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "tea glass",
+   "look": "clear small cylindrical glass filled with light brown milk tea",
+   "moves": "none"
+  },
+  {
+   "name": "metallic tea kettle",
+   "look": "silver aluminum tea kettle with spout and top handle",
+   "moves": "none"
+  },
+  {
+   "name": "clay tea cup",
+   "look": "small earthen brown unglazed clay cup",
+   "moves": "none"
+  },
+  {
+   "name": "hurricane lantern",
+   "look": "classic kerosene lamp with clear glass chimney and metal frame",
+   "moves": "flickers softly"
+  },
+  {
+   "name": "clay pot with sweets",
+   "look": "large decorative terracotta pot covered with a red cloth and stacked with round beige sweets",
+   "moves": "none"
+  },
+  {
+   "name": "black umbrella",
+   "look": "opened black fabric umbrella with silver ribs and a black J-handle",
+   "moves": "none"
+  },
+  {
+   "name": "woven bamboo basket",
+   "look": "shallow round woven bamboo basket containing fresh green produce",
+   "moves": "none"
+  },
+  {
+   "name": "wooden bench",
+   "look": "rustic rectangular four-legged dark wooden bench",
+   "moves": "none"
+  }
+ ]
+}

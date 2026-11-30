@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run website (http://localhost:5080)",
+      "type": "shell",
+      "command": "dotnet run",
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Install / check required tools",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./install-tools.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "dotnet build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Publish to local IIS (run VS Code as Administrator)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./publish-to-iis.ps1",
+      "problemMatcher": []
+    }
+  ]
+}

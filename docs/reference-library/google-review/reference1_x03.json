@@ -1,0 +1,131 @@
+{
+ "style": "The animation uses a 2D vector-based style with clean, bold black outlines and flat, solid-colour fills. Shading is minimal, often limited to simple gradients or basic cell-shading to define form, while backgrounds feature a more painterly, atmospheric approach with soft lighting effects like fireflies or sunset glows.",
+ "characters": [
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "long black hair in a braid",
+   "face": "small gold earrings, bindi",
+   "clothes": "purple blouse with a teal saree",
+   "wears_or_carries": "none",
+   "mood": "neutral or eerie"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "beard",
+   "clothes": "purple button-down shirt, brown trousers",
+   "wears_or_carries": "none",
+   "mood": "anxious"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "none",
+   "clothes": "light blue button-down shirt, dark trousers",
+   "wears_or_carries": "none",
+   "mood": "fearful"
+  },
+  {
+   "role": "ghost",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "pale ghostly grey",
+   "hair": "long black hair",
+   "face": "glowing white eyes, sharp teeth",
+   "clothes": "dark mustard-coloured saree with a red border",
+   "wears_or_carries": "none",
+   "mood": "menacing"
+  },
+  {
+   "role": "elderly man",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "glasses, wrinkles",
+   "clothes": "light purple kurta, white dhoti",
+   "wears_or_carries": "none",
+   "mood": "serious"
+  },
+  {
+   "role": "middle-aged man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "glasses, moustache",
+   "clothes": "brown polo shirt, black trousers",
+   "wears_or_carries": "none",
+   "mood": "concerned"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "village courtyard at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "a dark, moody outdoor space featuring a large tree, a high wall, and a small wooden structure, illuminated by floating yellow fireflies.",
+   "things_in_it": [
+    "banyan tree",
+    "stone wall",
+    "wooden shed"
+   ]
+  },
+  {
+   "name": "rural landscape at sunset",
+   "where": "outdoor",
+   "time": "evening",
+   "description": "a silhouette-heavy landscape with tall electrical transmission towers against a vibrant orange sunset sky, with a flock of birds flying.",
+   "things_in_it": [
+    "electrical towers",
+    "trees",
+    "sun"
+   ]
+  },
+  {
+   "name": "bedroom interior",
+   "where": "indoor",
+   "time": "night",
+   "description": "a simple room with a large wooden bed, light-coloured walls, and wooden doors.",
+   "things_in_it": [
+    "wooden bed",
+    "white pillow",
+    "brown blanket",
+    "wooden chairs"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "fireflies",
+   "look": "small glowing yellow dots",
+   "moves": "flickers and drifts"
+  },
+  {
+   "name": "wooden bed",
+   "look": "large, dark brown wooden frame with a headboard",
+   "moves": "none"
+  },
+  {
+   "name": "electrical tower",
+   "look": "tall, dark metal lattice structure",
+   "moves": "none"
+  }
+ ]
+}

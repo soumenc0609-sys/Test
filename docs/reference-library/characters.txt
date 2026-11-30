@@ -1,0 +1,108 @@
+# name;base;outfit;hair;extras;skin;top;bottom;accent;hairColor;mood;voice;size;looks
+# Looks come from the TYPES of people seen in the seven reference videos (clothes, colours, hair, what they carry) -
+# never one of their characters. Colours: brown #b07a4e, wheatish #c98e63, fair #e0b088, dark #8a5a3c.
+Raju;boy;shorts;short;;#b07a4e;#2f8f8a;#2b2b2b;#c0392b;#15100d;;boy;1;a thin village boy of about ten, brown skin, short black hair, a teal half-sleeve shirt and dark shorts, as the village boys of the night-story videos
+Tuni;girl;frock;pigtails;;#b07a4e;#4c9a52;#4c9a52;#f2c94c;#15100d;happy;girl;1;a small village girl in a simple green frock with a yellow hem, black hair in two pigtails
+Baba;man;shirt;short;mustache;#b07a4e;#2f8f8a;#26262b;#c9c2b0;#15100d;;male;1;a village father of about forty, brown skin, short black hair and a black moustache, a teal half-sleeve shirt and dark trousers
+Maa;woman;saree;braid;bindi,earrings;#e0b088;#2a7fa8;#7a4fa0;#9cc7e0;#15100d;;female;1;a village mother, fair skin, a long black braid over one shoulder, red bindi and small earrings, a teal-blue saree with a light blue border and a purple blouse
+Dadu;oldman;dhoti;short;glasses,mustache,stick;#b07a4e;#e8d9a0;#f4f1e8;#8e6b3e;#e6e3dc;;oldman;1;a thin old grandfather with short white hair and a white moustache, glasses, a pale yellow kurta and a white dhoti, a wooden walking stick
+Thakuma;oldwoman;saree;bun;glasses;#c98e63;#fbf8f0;#fbf8f0;#c0392b;#e6e3dc;;oldwoman;1;a grandmother with white hair in a bun, glasses, a white saree with a red border
+Bholu;fatman;dhoti;bald;gamchha;#c98e63;#f1c40f;#f7f3e8;#e8641e;#15100d;happy;male;1;a round-bellied simple man, bald on top, a yellow kurta, a white dhoti and an orange gamcha round the neck, as the stout men of the comic videos
+Raja Mahendra;fatman;royal;short;crown,mustache,necklace,earrings;#c98e63;#2f6fc4;#f2e6c8;#c0392b;#15100d;serious;male;1.05;a stout king with a big curled black moustache, a blue royal coat with a red sash, a jewelled turban-crown and gold earrings
+Rani;woman;saree;long;crown,necklace,earrings,bindi;#e0b088;#2e9a4f;#b0103a;#e2b23a;#15100d;;female;1;a queen in a green silk saree with a gold border and a red blouse, a small crown, a heavy gold necklace, earrings and a red bindi
+Mantri;tallman;robe;bald;longbeard,glasses;#e0b088;#2f4fa0;#2f4fa0;#c0392b;#e6e3dc;serious;oldman;1.05;a tall old minister, bald with white side hair, a long white beard and one round eyeglass, a dark blue robe with a red shoulder cloth
+Sipahi;man;uniform;short;turban,mustache,stick;#b07a4e;#7a9a3a;#5a4a3a;#b08ad0;#15100d;serious;male;1;a palace guard with a lavender turban, a thick black moustache and an olive green tunic, holding a staff
+Sadhu Baba;oldman;robe;bun;longbeard,tilak,necklace;#b07a4e;#e8641e;#e8641e;#f2c14e;#2a2420;;oldman;1;a holy man in saffron-orange robes, long black hair tied in a top knot, a full dark beard, prayer beads and a tilak
+Chor;tallman;shirt;spiky;beard,bag;#b07a4e;#1f1f22;#6b4a2e;#c9a227;#15100d;angry;male;1;a lean thief with messy black hair and stubble, a black long-sleeved shirt with rolled sleeves, brown trousers, a sack over the shoulder
+Masterji;man;kurta;short;glasses,mustache,bag;#c98e63;#f1ead8;#f4f1e8;#6b4a2e;#15100d;serious;male;1;a village schoolteacher with neat black hair, black-rimmed glasses and a thin moustache, a cream kurta with a white dhoti and a cloth bag
+Moni;girl;frock;braid;flower;#c98e63;#d9628a;#d9628a;#f2c94c;#15100d;happy;girl;1;a girl of about eight in a pink frock, her hair in a braid with a flower
+Gopi;boy;shorts;short;;#b07a4e;#c9a227;#f4f1e8;#8e6b3e;#15100d;happy;boy;1;a cheerful village boy with tousled black hair, an olive-yellow sleeveless shirt and white shorts
+Rakshas;fatman;loincloth;spiky;horns,necklace,mustache;#4f7a4f;#6a1b1b;#3b1d1d;#e2b23a;#15100d;angry;male;1.25;a huge green-skinned demon with horns, wild black hair, a dark red loincloth and a heavy gold necklace
+Petni;woman;plainsaree;long;float,veiled;#cfd6cf;#f1f1ec;#f1f1ec;#dcdcd4;#0d0b0a;;female;1;a ghost woman floating above the ground, pale grey-green skin, long loose black hair over the face, a plain white saree
+Brahmodoitto;oldman;dhoti;tiki;janeu,float,tilak;#c4cdd0;#f4f4f0;#f4f4f0;#e0d8c0;#e6e3dc;serious;oldman;1.05;the ghost of an old brahmin: pale bluish skin, a shaved head with a tuft, a sacred thread and a white dhoti, floating
+Bandar;monkey;;;;;;;;;;boy;1;a brown monkey
+Bhoot;ghost;;;wraith;;#16161c;;;;;male;1.1;a tall, thin shadow spirit in long tattered black robes with a hood and two glowing white eyes, as the shadow ghosts of the night-story videos
+Khoka;baby;shorts;short;;#e0b088;#fff3c4;#fff3c4;#f2a7b3;#15100d;happy;girl;1;a baby in a pale yellow shirt
+Bubai;toddler;shorts;short;;#c98e63;#e8641e;#2b3a55;#f2c94c;#15100d;happy;boy;1;a toddler boy in an orange shirt and dark blue shorts
+Rohan;teenboy;shirt;short;bag;#c98e63;#2f8f8a;#26262b;#c0392b;#15100d;;boy;1;a thin teenage boy with short black hair, a teal T-shirt and black trousers, carrying a red bag
+Priya;teengirl;salwar;braid;bindi;#c98e63;#d9a02a;#3a7a4a;#c0392b;#15100d;;girl;1;a teenage girl in a mustard-yellow kameez with green salwar, a long braid
+Laddu;fatman;shirt;bald;mustache;#c98e63;#b0708a;#1f4a4f;#e8e0d0;#15100d;;male;1;a heavy-set man, balding with black hair at the sides, a very thick black moustache, a mauve collared shirt and dark teal trousers
+Tinku;tallman;dhoti;short;mustache;#c98e63;#a8cf9a;#f4f1e8;#5a8a4a;#15100d;;male;1.05;a tall thin villager with short black hair and a moustache, a light green striped shirt and a white dhoti
+Purohit Moshai;man;dhoti;tiki;janeu,tilak,gamchha;#c98e63;#f1e0b0;#f4f1e8;#c0392b;#15100d;serious;male;1;a village priest with a shaved head and a tuft, a tilak, a sacred thread, a cream upper cloth, a white dhoti and a red-bordered gamcha
+Gunda;fatman;shirt;short;mustache;#c98e63;#7a3f9a;#4a3222;#c0c0c8;#15100d;angry;male;1.05;a strong thug with longish black hair and a thick handlebar moustache, a purple long-sleeved shirt with rolled sleeves, dark brown trousers and a black belt
+Dakat Sardar;man;kurta;long;bandana,beard,sword;#8a5a3c;#26262b;#3a2a20;#b0221f;#15100d;angry;male;1.05;a bandit chief with a red headband, long black hair and a black beard, a black kurta, dark trousers and a curved sword
+Majhi;man;lungi;bald;mustache,gamchha,oar;#c98e63;#c9a877;#f1eee6;#c0392b;#15100d;;male;1;a boatman, bald on top with black hair at the sides, a black moustache, a tan half-sleeve kurta, a white lungi, a red gamcha on the shoulder and a bamboo pole
+Captain;man;uniform;short;cap,mustache;#c98e63;#f4f4f0;#1f2a44;#e2b23a;#15100d;serious;male;1;a steamer captain in a white uniform coat with dark blue trousers and a peaked cap
+Driver;man;dhoti;curly;mustache,stick;#b07a4e;#2f8f8a;#f4f1e8;#8e6b3e;#4a4540;;male;1;an old bullock-cart driver with short curly greying hair and a thin moustache, a teal half-sleeve kurta, a white dhoti and a driving stick
+Kala Saap;snake;;;;;#1e272e;;#c8b77a;;;male;1;a black cobra with a pale belly
+Mohish;buffalo;;;;;;;;;;male;1;a dark grey water buffalo
+Bhera;sheep;;;;;;;;;;female;1;a woolly cream sheep
+Shuor;pig;;;;;;;;;;male;1;a dark village pig
+Nekre;wolf;;;;;;;;;;male;1;a grey wolf
+Ut;camel;;;;;;;;;;male;1;a sandy-brown camel
+Garud;eagle;;;;;;;;;;male;1;a brown eagle
+Payra;pigeon;;;;;;;;;;female;1;a blue-grey pigeon
+Machranga;kingfisher;;;;;;;;;;boy;1;a blue and orange kingfisher
+Bok;crane;;;;;;;;;;female;1;a white egret, as the white water birds flying over the night river
+Shokun;vulture;;;;;;;;;;male;1;a dark vulture
+Shalik;myna;;;;;;;;;;girl;1;a brown myna with a yellow beak
+Kalu;dog;;;;;;;;;;male;1;a village street dog
+Mini;cat;;;;;;;;;;girl;1;a house cat
+Gauri;cow;;;;;;;;;;female;1;a white cow
+Bakri;goat;;;;;;;;;;female;1;a village goat
+Bagha;tiger;;;;;;;;;;male;1;a Bengal tiger
+Sher Singh;lion;;;;;;;;;;male;1;a lion
+Hathi Dada;elephant;;;;;;;;;;oldman;1;an elephant
+Ghoda;horse;;;;;;;;;;male;1;a brown horse
+Harin;deer;;;;;;;;;;girl;1;a spotted deer
+Khargosh;rabbit;;;;;;;;;;boy;1;a white rabbit
+Lomri;fox;;;;;;;;;;female;1;a red fox
+Shiyal Pandit;jackal;;;;;;;;;;male;1;a clever jackal
+Bhalu;bear;;;;;;;;;;male;1;a black sloth bear
+Kumir;crocodile;;;;;;;;;;male;1;a river crocodile
+Kaka;crow;;;;;;;;;;male;1;a black crow
+Mitthu;parrot;;;;;;;;;;girl;1;a green parrot with a red beak
+Chiri;sparrow;;;;;;;;;;girl;1;a sparrow
+Mor;peacock;;;;;;;;;;male;1;a peacock
+Pencha;owl;;;;;;;;;;oldman;1;a brown owl
+Murgi;hen;;;;;;;;;;female;1;a village hen
+Hans;duck;;;;;;;;;;female;1;a white duck
+Ox;cow;;;;;;;;;;male;1.05;a white humped bullock with dark horns, as the pair that pulls the covered cart
+Farmer;man;dhoti;short;mustache,gamchha;#b07a4e;#d9d2c0;#f4f1e8;#c0392b;#15100d;;male;1;a farmer with brown skin and a black moustache, a sleeveless off-white vest-shirt, a white dhoti tucked up to the knee and a red gamcha round the neck
+Woodcutter;man;lungi;short;beard,bandana;#8a5a3c;#8a6a3a;#5a6a7a;#c0392b;#15100d;;male;1;a strong dark woodcutter with a short beard, a cloth tied round the head, a brown half-sleeve shirt and a checked blue-grey lungi
+Fisherman;man;lungi;short;mustache,gamchha;#8a5a3c;#d9d2c0;#3f7a6a;#c0392b;#15100d;;male;1;a lean fisherman with dark skin and a moustache, a white sleeveless vest, a green checked lungi and a gamcha on the shoulder
+Merchant;fatman;kurta;short;mustache,cap,bag;#c98e63;#8a4a2a;#f4f1e8;#e2b23a;#15100d;;male;1;a plump merchant with a neat moustache and a small white cap, a rust-brown kurta, a white dhoti and a money bag
+Potter;man;dhoti;short;mustache,pot;#b07a4e;#c9b08a;#e8e2d2;#8e6b3e;#15100d;;male;1;a potter with clay-dusted hands, a sand-coloured half-sleeve kurta, a short dhoti and a round clay pot
+Washerman;man;lungi;short;gamchha;#b07a4e;#f1eee6;#4a7aa8;#c0392b;#15100d;;male;1;a washerman in a white vest and a blue checked lungi, a cloth bundle's gamcha over the shoulder
+Barber;man;shirt;short;mustache,bag;#c98e63;#9a8ac0;#f4f1e8;#3a3a3a;#15100d;;male;1;a barber with oiled black hair and a thin moustache, a lavender half-sleeve shirt, white pajama and a small tool bag
+Doctor;man;shirt;short;glasses,mustache,bag;#c98e63;#f1ead8;#3a3530;#6b4a2e;#15100d;serious;male;1;a village doctor with black-rimmed glasses and a neat moustache, a cream shirt, dark trousers and a medicine case
+Villager;man;vest;short;mustache;#b07a4e;#2f5a4a;#26262b;#8f9aa3;#15100d;;male;1;a village man with short black hair and a thick black moustache, a grey T-shirt under a dark green sleeveless vest, black trousers
+Old man;oldman;dhoti;bald;beard,stick;#b07a4e;#7a8fa8;#f4f1e8;#8e6b3e;#e6e3dc;;oldman;1;an old villager, bald on top with white hair at the sides and a full white beard, a grey-blue half-sleeve shirt, a white dhoti and a stick
+Old woman;oldwoman;plainsaree;bun;;#b07a4e;#e8e2d2;#e8e2d2;#7a8a9a;#dcd8d0;;oldwoman;1;an old village woman with grey hair in a bun, a plain off-white saree with a thin blue border drawn over the head
+Wife;woman;saree;bun;bindi,earrings,necklace;#e0b088;#2e9a4f;#c0392b;#f2c94c;#15100d;;female;1;a married woman in a bright green saree with a red and yellow border, the end drawn over her head, a red bindi, earrings and red-white bangles
+Husband;man;shirt;short;mustache;#c98e63;#2f6a3f;#3a3530;#c9c2b0;#15100d;;male;1;a husband of about thirty-five with side-parted black hair and a moustache, a dark green buttoned shirt and dark trousers
+Prince;man;royal;short;crown,necklace,sword;#e0b088;#c9a227;#f2e6c8;#b0103a;#15100d;;male;1;a young prince in a gold-yellow royal coat with a maroon sash, a small crown and a sword
+Princess;woman;ghagra;long;crown,necklace,earrings,bindi;#e0b088;#d9628a;#8e2a8a;#e2b23a;#15100d;happy;female;1;a princess in a pink and purple ghagra with gold work, long black hair, a small crown and jewellery
+Hunter;man;shirt;short;beard,gun,bandana;#8a5a3c;#5a6a3a;#4a3a2a;#8a2a1f;#15100d;serious;male;1;a hunter with a short black beard and a cloth round the head, an olive shirt, brown trousers and an old gun
+Shepherd;teenboy;dhoti;short;stick,gamchha;#b07a4e;#d9d2c0;#e8e2d2;#c0392b;#15100d;;boy;1;a shepherd boy in a short off-white kurta and dhoti, a gamcha tied round the head and a stick
+Beggar;oldman;rags;long;longbeard,stick,bag;#8a5a3c;#7a6a55;#6a5a48;#4a4038;#b8b4aa;sad;oldman;0.97;an old beggar, thin and bent, with long grey hair and beard, torn brown rags, a stick and a cloth bag
+Witch;oldwoman;plainsaree;long;stick,necklace;#9a8f7a;#2a2630;#2a2630;#6a1b1b;#b8b4aa;angry;oldwoman;1;an old witch with wild grey hair, greyish skin, a black saree and a bone necklace, leaning on a crooked stick
+Policeman;man;uniform;short;cap,mustache,stick;#c98e63;#b09a6a;#b09a6a;#6a1b1b;#15100d;serious;male;1;a village policeman of the 1960s in a khaki uniform with a red-banded cap, a moustache and a lathi
+Servant;man;dhoti;short;gamchha;#b07a4e;#c9c2b0;#e8e2d2;#b0221f;#15100d;;male;1;a house servant in a short grey-white kurta and a dhoti, a gamcha over the shoulder
+Maid;woman;plainsaree;bun;bindi;#b07a4e;#3f7a8a;#3f7a8a;#c9c2b0;#15100d;;female;1;a maid in a plain teal cotton saree with a narrow pale border, her hair in a bun
+Tailor;man;kurta;short;glasses,mustache,cap;#c98e63;#e8e2d2;#f4f1e8;#3a3a3a;#4a4540;;male;1;an elderly tailor with a small cap, glasses low on the nose and a grey moustache, a white kurta and pajama
+Weaver;man;lungi;short;mustache;#b07a4e;#c9a877;#7a4a5a;#f1eee6;#15100d;;male;1;a weaver in a tan half-sleeve kurta and a maroon checked lungi
+Blacksmith;man;lungi;short;beard;#8a5a3c;#4a4a50;#5a4a3a;#b0221f;#15100d;serious;male;1.05;a strong blacksmith with dark skin and a black beard, a soot-grey sleeveless vest and a brown lungi
+Milkman;man;dhoti;short;mustache,turban,handi;#c98e63;#f1eee6;#f4f1e8;#e8641e;#15100d;happy;male;1;a milkman with a moustache and an orange turban, a white kurta and dhoti, carrying a metal milk pot
+Landlord;fatman;kurta;short;mustache,necklace,stick;#e0b088;#f1ead8;#f7f3e8;#e2b23a;#15100d;serious;male;1.05;a rich landlord, stout, with a thick black moustache, a fine cream silk kurta, a pleated white dhoti, a gold chain and a silver-topped cane
+Moneylender;fatman;kurta;bald;mustache,glasses,bag;#c98e63;#8e2a3a;#f4f1e8;#e2b23a;#15100d;;male;1;a fat moneylender, bald, with small glasses and a moustache, a maroon kurta, a white dhoti and an account bag
+Student;boy;uniform;short;bag;#c98e63;#f4f4f0;#2b3a55;#2b3a55;#15100d;;boy;1;a schoolboy in a white shirt and dark blue shorts with a school bag
+Traveller;oldman;dhoti;short;stick,bag;#b07a4e;#e8d9a0;#f4f1e8;#b0221f;#e6e3dc;;oldman;1;an old traveller with short white hair, a pale yellow kurta, a white dhoti, a red travel bag and a walking stick
+Young man;man;shirt;short;;#c98e63;#8e2a3a;#3a3a40;#c9c2b0;#15100d;;male;1;a young man with short wavy black hair and light stubble, a maroon half-sleeve shirt and dark grey trousers
+Young woman;woman;saree;braid;bindi,earrings;#c98e63;#d9628a;#2e9a4f;#f2c94c;#15100d;happy;female;1;a young woman in a pink saree with a green blouse, a long braid, a bindi and earrings
+Friend;man;shirt;short;mustache;#c98e63;#9a8ac0;#4a3222;#c9c2b0;#15100d;happy;male;1;a friendly villager with a receding hairline and a thick moustache, a lavender collarless half-sleeve shirt and dark brown trousers
+Brother;man;shirt;short;;#c98e63;#6aa8a0;#3a3a40;#c9c2b0;#15100d;;male;1;a clean-shaven young man with short wavy black hair, a light blue-green buttoned shirt and dark grey trousers
+Sister;woman;salwar;braid;bindi;#c98e63;#e8912a;#2a7fa8;#f2c94c;#15100d;;female;1;an elder sister in an orange kameez with blue salwar and a long braid
+Uncle;man;kurta;short;mustache,glasses;#c98e63;#6a4a2e;#f4f1e8;#c9c2b0;#4a4540;;male;1;a middle-aged uncle with greying temples, glasses and a moustache, a brown kurta and a white dhoti
+Aunt;fatwoman;saree;bun;bindi,earrings,necklace;#e0b088;#c9a227;#8e2a3a;#b0221f;#15100d;;female;1;a plump aunt in a mustard saree with a maroon border, her hair in a bun, a big red bindi
+Child;boy;shorts;short;;#c98e63;#e8641e;#3a3a40;#f2c94c;#15100d;happy;boy;0.95;a small boy in an orange shirt and dark shorts

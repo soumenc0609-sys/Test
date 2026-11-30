@@ -1,0 +1,120 @@
+{
+ "style": "Clean 2D animation with consistent medium-weight black outlines and simple cell shading. Backgrounds use soft gradients and textured brushes to create a moody, nocturnal atmosphere. Character proportions are semi-realistic with slightly expressive, enlarged facial features.",
+ "characters": [
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "thin black moustache, wide eyes",
+   "clothes": "grey t-shirt under a dark green sleeveless vest, black trousers",
+   "wears_or_carries": "brown sandals, sometimes carries a clay pot with a white lid",
+   "mood": "anxious and fearful"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "black moustache, worried expression",
+   "clothes": "teal short-sleeved shirt, black trousers",
+   "wears_or_carries": "brown sandals, carries a red rectangular shopping bag",
+   "mood": "concerned"
+  },
+  {
+   "role": "henchman",
+   "gender": "man",
+   "age": "adult",
+   "build": "strong",
+   "skin": "wheatish",
+   "hair": "longish black hair",
+   "face": "thick black handlebar moustache, angry eyes",
+   "clothes": "purple long-sleeved shirt with rolled-up sleeves, dark brown trousers, black belt with silver buckle",
+   "wears_or_carries": "brown shoes, a silver-bladed knife with a black handle",
+   "mood": "aggressive and menacing"
+  },
+  {
+   "role": "henchman",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "pale brown",
+   "hair": "messy black hair",
+   "face": "moustache and goatee stubble, sharp features",
+   "clothes": "black long-sleeved shirt with rolled-up sleeves, brown trousers, black belt",
+   "wears_or_carries": "black wristwatch, thin gold chain, sometimes holds a bundle of paper currency",
+   "mood": "stern and threatening"
+  },
+  {
+   "role": "boss",
+   "gender": "man",
+   "age": "adult",
+   "build": "fat",
+   "skin": "wheatish",
+   "hair": "balding with black hair on the sides",
+   "face": "very thick black moustache, heavy-set features",
+   "clothes": "mauve polo shirt, dark teal trousers",
+   "wears_or_carries": "brown leather shoes",
+   "mood": "authoritative and angry"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "riverside path at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A dark grassy bank beside a body of water. The sky is dark with heavy clouds and a small full moon. Small yellow lights like fireflies float in the air. The water shows white circular ripples.",
+   "things_in_it": [
+    "river",
+    "grassy bank",
+    "distant trees",
+    "moon",
+    "fireflies"
+   ]
+  },
+  {
+   "name": "dilapidated room",
+   "where": "indoor",
+   "time": "night",
+   "description": "A dark, dingy interior with greyish-brown walls. Patches of plaster are missing, revealing red bricks underneath. A large wooden double door is open to the night, and a shuttered window is on the side wall.",
+   "things_in_it": [
+    "wooden door",
+    "shuttered window",
+    "exposed brickwork",
+    "wooden armchair"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "clay pot",
+   "look": "terracotta brown rounded pot with a white cloth covering the top, held by a thin string handle",
+   "moves": "sways when carried"
+  },
+  {
+   "name": "red shopping bag",
+   "look": "bright red rectangular paper bag with black handles",
+   "moves": "none"
+  },
+  {
+   "name": "knife",
+   "look": "long silver metal blade with a simple black handle",
+   "moves": "none"
+  },
+  {
+   "name": "wooden armchair",
+   "look": "dark brown wooden frame with simple armrests and dark cushions",
+   "moves": "none"
+  },
+  {
+   "name": "bundle of cash",
+   "look": "small stack of light green paper currency notes",
+   "moves": "none"
+  }
+ ]
+}

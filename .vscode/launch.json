@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Animated Video Studio",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/AnimatedVideoStudio.csproj"
+    }
+  ]
+}

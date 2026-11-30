@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animated Video Studio – Hindi & Bengali cartoons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Hind:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=202611292303" />
+  <link rel="stylesheet" href="css/editor.css?v=6" />
+  <link rel="stylesheet" href="css/theme.css?v=202611302100" />
+</head>
+<body>
+  <!-- Always visible: are all required applications installed? -->
+  <div id="statusBar" class="statusbar checking" role="status" aria-live="polite">
+    <div class="sb-main">
+      <span id="sbIcon" class="sb-icon" aria-hidden="true">⏳</span>
+      <span id="sbText" class="sb-text">Checking required applications…</span>
+      <span id="sbSpeed" class="sb-speed hidden" title="Installer download speed"></span>
+      <div id="sbChips" class="sb-chips"></div>
+    </div>
+    <div class="sb-actions">
+      <button id="sbInstall" class="sb-btn primary-sb hidden" type="button">⬇ Install missing tools</button>
+      <button id="sbInstallReal" class="sb-btn primary-sb hidden" type="button" title="MPFB + free MakeHuman asset packs (about 450 MB). No Administrator rights needed.">🧍 Install realistic people</button>
+      <button id="sbSettings" class="sb-btn" type="button" title="API keys (Google, Azure …) and the log files of your videos">⚙ Settings</button>
+      <button id="sbRecheck" class="sb-btn" type="button">↻ Re-check</button>
+      <button id="sbDetails" class="sb-btn" type="button" aria-expanded="false">Details</button>
+    </div>
+  </div>
+
+  <section id="health" class="health hidden"></section>
+
+  <section id="installPanel" class="install hidden">
+    <div class="row between"><b id="installTitle">Installer</b>
+      <div class="row"><button id="installCancel" class="ghost small danger hidden" type="button" title="Stop the installer">✕ Cancel install</button>
+        <button id="installClose" class="ghost small" type="button">Hide</button></div></div>
+    <p id="installMsg" class="muted"></p>
+    <div id="dlBar" class="dlbar hidden" aria-live="polite">
+      <div class="dl-head">
+        <span>⬇ <b id="dlName">…</b></span>
+        <span id="dlSpeed" class="dl-speed">– MB/s</span>
+      </div>
+      <div class="dl-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="dlTrack"><div id="dlFill" class="dl-fill"></div></div>
+      <div class="dl-sub"><span id="dlDone"></span><span id="dlEta"></span></div>
+    </div>
+    <pre id="installLog"></pre>
+  </section>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎬</span>
+      <div>
+        <h1>Animated Video Studio</h1>
+        <p>Write a story – the website makes the voices, lip-sync and animation by itself.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="studio" role="tab" aria-selected="true">🎬 Make a video</button>
+      <button class="tab" data-tab="stories" role="tab" aria-selected="false" title="Every story of your story sites: choose one, check its characters, voices and look, and animate the whole story or the parts you choose">📚 Stories <span id="storyCount" class="count"></span></button>
+      <button class="tab" data-tab="characters" role="tab" aria-selected="false">🧑‍🎨 My characters <span id="charCount" class="count"></span></button>
+      <button class="tab" data-tab="assets" role="tab" aria-selected="false" title="Every reusable character, animal, bird, place, object, movement, effect, sound and voice">📚 Asset library <span id="assetCount" class="count"></span></button>
+      <button class="tab" data-tab="clips" role="tab" aria-selected="false" title="Make a Subscribe · Like · Share animation or a video of your text – made by the studio's own code">🔔 Clips</button>
+    <button class="tab" data-tab="transcript" role="tab" aria-selected="false" title="Upload a video: what is said in it becomes text, by speaker and by scene – change it and make your own animation from it">📝 Video → script</button>
+      <button class="tab" data-tab="refframes" role="tab" aria-selected="false" title="A video you want to learn from, cut into its shots: give a frame to a scene and the studio draws its own scene in that frame's light and layout. A guide only – nothing of the video goes into yours.">🎞 Reference frames</button>
+      <button class="tab" data-tab="voices" role="tab" aria-selected="false" title="Your real voice samples – a man, a woman, a child or your own voice – used for the story (no AI)">🎙 My voices <span id="voiceCount" class="count"></span></button>
+      <button class="tab" data-tab="editor" role="tab" aria-selected="false" title="Professional video editing studio: timeline, colour, effects, characters, text, audio, export – inside the website">🎞 Editing Studio</button>
+      <button class="tab" data-tab="resolve" role="tab" aria-selected="false" title="Make any video look and sound better – simple DaVinci Resolve-style options">🎬 DaVinci Resolve <span id="resolveTopBadge" class="count"></span></button>
+      <!-- the Resolve guide is reached from the "📘 Help" buttons (Editing Studio, DaVinci Resolve tab, 🩺 assistant) -->
+      <button class="tab hidden" data-tab="guide" role="tab" aria-selected="false">📘 Resolve guide</button>
+    </nav>
+    <div id="runTray" class="runtray" aria-live="polite" aria-label="Running now"></div>
+  </header>
+
+  <!-- ===================================================== STORY STUDIO -->
+  <main id="tab-studio" class="layout">
+    <nav class="stepnav" id="stepNav" aria-label="Steps – click to jump">
+      <button type="button" data-jump="stepType" title="2D, 3D cartoon or realistic"><span>1</span>Cartoon type</button>
+      <button type="button" data-jump="stepSettings" title="Language, voice, quality, shape, length, music"><span>2</span>Settings</button>
+      <button type="button" data-jump="stepStory" title="Scenes, characters, dialogue"><span>3</span>Story</button>
+      <button type="button" data-jump="stepCreate" title="Voices, lip-sync and movement are automatic"><span>4</span>Create</button>
+      <button type="button" class="sn-go" data-jump="submitBtn">🎥 Create video</button>
+    </nav>
+    <form id="form" class="form steps" autocomplete="off">
+      <section class="card step" id="stepType">
+      <div class="stephead"><span class="num">1</span><div><h2>Type of cartoon</h2>
+        <p class="muted">Click a card to choose it. Your own sample videos are listed under the cards – <b>＋ Add a sample video</b> adds one, <b>🗑</b> removes it. <b>🗑 Delete</b> on a card takes that type of cartoon off the list.</p></div></div>
+      <div class="perfectbar" id="perfectBar">
+        <div><b>🌟 Perfect realistic video</b>
+          <span class="muted small-text">One click: real-looking people (Blender + MPFB, lip-sync with Rhubarb), 🌟 Cinema quality
+            (motion blur, cleaner light, depth of field) and the ✨ film finish with ffmpeg (grade, clear voices, YouTube loudness).
+            About 2× slower than Full HD.</span>
+          <span class="small-text" id="perfectState"></span></div>
+        <button type="button" class="primary inline" id="perfectBtn">🌟 Make it perfect &amp; realistic</button>
+      </div>
+      <div id="styles" class="styles" role="radiogroup" aria-label="Type of cartoon"></div>
+      <div id="styleSampleBar" class="samplebar"></div>
+      <input type="file" id="styleSampleFile" class="hidden" accept="video/*,.mp4,.mov,.mkv,.avi,.webm,.m4v,.3gp,.wmv" />
+      </section>
+
+      <section class="card step" id="stepSettings">
+      <div class="stephead"><span class="num">2</span><div><h2>Video settings</h2>
+        <p class="muted">The voice language follows the letters of each line (Hindi or Bengali) automatically.</p></div></div>
+      <div class="grid">
+        <label class="span2">Video title
+          <input name="title" value="My cartoon story" maxlength="120" />
+        </label>
+        <label>Language <select name="language" id="language"></select></label>
+        <label>Voice engine
+          <select name="ttsEngine" id="ttsEngine">
+            <option value="edge">Microsoft Edge voices (free, natural – AI)</option>
+            <option value="edgechat">Microsoft conversational voices – Ava, Emma, Brian (free, most human-sounding, may have a slight accent – AI)</option>
+            <option value="azure">Microsoft Azure voices (natural, free key – AI)</option>
+            <option value="studio">🗣 Studio voice – made on this PC, no AI</option>
+            <option value="indicparler">🤗 Hugging Face voices (Indic Parler) – natural Bengali / Hindi, made on this PC, free – AI</option>
+            <option value="myvoice">🎙 My voices – from your samples, no AI</option>
+            <option value="google">Google Cloud TTS (API key)</option>
+          </select>
+        </label>
+        <label>Narrator voice
+          <span class="row"><select name="narratorVoice" id="narratorVoice"></select>
+            <button type="button" class="ghost small listenbtn" id="voicePlay" title="Hear this narrator voice with the chosen voice engine and language">▶ Listen</button></span>
+          <span class="muted small-text">Every line on a scene card has its own 🔊 voice and ▶ – beside the narrator's or the character's name.</span>
+          <span class="muted small-text" id="voicePlayMsg" aria-live="polite"></span>
+        </label>
+        <label>Quality
+          <select name="quality">
+            <option value="uhd">4K 2160p (YouTube, very slow)</option>
+            <option value="cinema">🌟 Cinema 1080p – motion blur, film look (about 2× slower)</option>
+            <option value="fullhd" selected>Full HD 1080p (best)</option>
+            <option value="hd">HD 720p (faster)</option>
+            <option value="draft">Quick test 480p (not HD)</option>
+          </select>
+        </label>
+        <label>Shape
+          <select name="aspect" id="aspect">
+            <option value="landscape">Landscape 16:9 (YouTube)</option>
+            <option value="portrait">Portrait 9:16 (Shorts / Reels)</option>
+            <option value="square">Square 1:1</option>
+          </select>
+        </label>
+        <label>Frames per second
+          <select name="fps" id="fpsSelect" title="Every frame is drawn, so more frames per second take longer to make">
+            <option value="auto" selected>Like the reference (30 night story · 25 folk tale / comic)</option>
+            <option value="24">24 – film / cartoon</option>
+            <option value="25">25 – TV (India, Europe)</option>
+            <option value="30">30 – web / phones (1.25× the drawing time)</option>
+            <option value="60">60 – extra smooth (2.5× the drawing time)</option>
+          </select>
+        </label>
+        <label>Character drawings
+          <select name="animationStep" title="How often the characters get a new drawing. The hand-drawn king's-court cartoons hold each drawing for 2 frames; the night stories and folk tales draw every frame. The camera always moves smoothly.">
+            <option value="auto" selected>Like the reference (comic: every 2nd frame, others: every frame)</option>
+            <option value="ones">Every frame (smoothest)</option>
+            <option value="twos">Every 2nd frame (hand-drawn TV cartoon)</option>
+          </select>
+        </label>
+        <label>Warning card at the start
+          <select name="disclaimer" title="The black 'statutory warning' card the night-story channels show first (all characters are imaginary …)">
+            <option value="auto" selected>Auto (horror / ghost stories)</option>
+            <option value="on">Always</option>
+            <option value="off">Never</option>
+          </select>
+        </label>
+        <label>Ending
+          <select name="outro" title="A sunset with your channel's logo / name and 'thanks for watching' after the story">
+            <option value="auto" selected>Auto (horror / ghost stories)</option>
+            <option value="on">Always</option>
+            <option value="off">Never</option>
+          </select>
+        </label>
+        <label>Channel name
+          <input name="channelName" id="channelName" maxlength="60" placeholder="kept for the next videos" />
+        </label>
+        <label>Channel logo (PNG)
+          <input type="file" name="channelLogo" accept=".png,.jpg,.jpeg,.webp" title="Your own logo: drawn small in a corner of every frame and on the ending. Saved once and used again." />
+          <small id="channelLogoState"></small>
+        </label>
+        <label>Logo corner
+          <select name="logoCorner">
+            <option value="auto" selected>Auto (night story: top-left · others: top-right)</option>
+            <option value="top-left">Top left</option>
+            <option value="top-right">Top right</option>
+            <option value="bottom-left">Bottom left</option>
+            <option value="bottom-right">Bottom right</option>
+            <option value="off">No logo</option>
+          </select>
+        </label>
+        <label class="wide">Own warning text (optional)
+          <textarea name="disclaimerText" rows="2" maxlength="600" placeholder="Empty = the studio's text in the video's language"></textarea>
+        </label>
+        <label>Video format
+          <select name="codec" title="H.265 makes the same picture in about half the file size. Not every browser plays H.265, so the website always keeps the H.264 MP4 too.">
+            <option value="h264" selected>MP4 H.264 (plays everywhere)</option>
+            <option value="h265">MP4 H.264 + an H.265 copy (half the size)</option>
+          </select>
+        </label>
+        <label>Video length (minutes)
+          <input type="number" name="targetMinutes" id="targetMinutes" min="0" max="180" step="0.5" placeholder="as the script needs"
+                 title="e.g. 5, 15 or 30. Empty = as long as the dialogue. Extra time is spread over the scenes (characters keep acting, the camera shows the place). Nothing is cut if the script is longer." />
+        </label>
+        <small class="muted voicelicence full" id="voiceLicence"></small>
+        <div class="toggles full">
+        <label class="check" title="Like a finish in DaVinci Resolve's Color + Fairlight pages – done while the MP4 is made, no extra time worth mentioning">
+          <input type="hidden" name="polish" value="off" />
+          <input type="checkbox" name="polish" value="on" checked />
+          ✨ Finishing touch <small>colour, crisp lines, clear voices</small>
+        </label>
+        <label class="check" title="Made by the website itself – no downloads. Placed exactly on the movements in the 3D cartoon styles.">
+          <input type="hidden" name="sfx" value="off" />
+          <input type="checkbox" name="sfx" value="on" checked />
+          🔊 Sound effects <small>footsteps, hits, claps</small>
+        </label>
+        <div class="sfxkinds" title="The studio puts each of these sounds where the picture has it. Untick a kind and that kind is left out of the video; the others stay.">
+          <span class="muted small-text">which sounds:</span>
+          <label class="check small-text"><input type="hidden" name="sfx_steps" value="off" /><input type="checkbox" name="sfx_steps" value="on" checked /> 👣 footsteps</label>
+          <label class="check small-text"><input type="hidden" name="sfx_moves" value="off" /><input type="checkbox" name="sfx_moves" value="on" checked /> 🤸 jumps, falls, claps</label>
+          <label class="check small-text"><input type="hidden" name="sfx_fight" value="off" /><input type="checkbox" name="sfx_fight" value="on" checked /> 🥊 fighting hits</label>
+          <label class="check small-text"><input type="hidden" name="sfx_scary" value="off" /><input type="checkbox" name="sfx_scary" value="on" checked /> 😱 scary (heartbeat, eerie swell)</label>
+          <label class="check small-text"><input type="hidden" name="sfx_sleep" value="off" /><input type="checkbox" name="sfx_sleep" value="on" checked /> 😴 sleeping breath</label>
+          <label class="check small-text"><input type="hidden" name="sfx_animals" value="off" /><input type="checkbox" name="sfx_animals" value="on" checked /> 🐾 animal &amp; bird calls</label>
+        </div>
+        <label class="check" title="What can move in a place moves: clouds drift, trees, palms, bamboo and bushes sway in the breeze, open hair stirs out of doors, rivers and the sea have moving waves. Everything is drawn in the painter's own colours, so the place still matches the characters. The wave movement is made once in Blender (3D, about 4 minutes the first time, then kept); without Blender only the water stays still. 2D cartoon types only.">
+          <input type="hidden" name="water" value="off" />
+          <input type="checkbox" name="water" value="on" checked />
+          🍃 Living places <small>clouds, trees, hair and water move</small>
+        </label>
+        <label class="check" title="The background and the characters (on a see-through layer) as their own videos in the DaVinci Resolve package, next to the finished picture – so you can grade, blur or replace the background and move the characters separately. 2D cartoon types only; needs more disk space.">
+          <input type="checkbox" name="layers" value="on" />
+          🎬 Separate layers for Resolve <small>2D, bigger package</small>
+        </label>
+        <label class="check" title="After the video is made, Blender makes a copy with real depth (the camera moves and near and far move differently), time-of-day light, the painted lamps lighting the characters, haze and a soft focus behind the characters. The characters stay drawn by the 2D renderer. Takes about as long again as the video itself.">
+          <input type="checkbox" name="blenderDepth" value="on" />
+          🎥 Blender depth &amp; light copy <small>2D, extra time</small>
+        </label>
+        <label class="check" title="Changes the speed, pitch and loudness of the voice for the line's feeling. Set it per line on the scene cards (🎭), or write Raju (sad): … / (whisper) / (shout) in the script.">
+          <input type="hidden" name="emotion" value="off" />
+          <input type="checkbox" name="emotion" value="on" checked />
+          🎭 Feeling in the voices <small>sad, angry, whisper, shout</small>
+        </label>
+        <label class="check" title="A line you recorded yourself (⏺) gets the character's kind of voice: your voice becomes a girl, a boy, a woman or an old man by shifting its pitch and voice size. The recording stays the real source (no AI). Lines already in the right kind of voice are not changed.">
+          <input type="hidden" name="fitRecordings" value="off" />
+          <input type="checkbox" name="fitRecordings" value="on" checked />
+          🎙 My recordings fit each character <small>man, woman, child, old</small>
+        </label>
+
+        </div>
+      </div>
+      <details class="musicbox" open>
+        <summary>🎵 Background music – the studio's own, the mood you choose, or your own song</summary>
+        <div class="grid">
+          <label class="span2" title="A rhyme (a nursery verse, a ছড়া, a बाल कविता) is said in time, line answering line. The studio recognises scenes whose lines rhyme and composes a rhyme tune with a clear beat for them, in place of the quiet mood music. Auto = found from the words; On = the whole video is a rhyme; Off = never. This is separate from the background music above it: the other scenes keep theirs.">
+            🎶 Rhymes – a tune of their own
+            <select name="rhymeMusic" id="rhymeMusic">
+              <option value="auto">✨ Auto – scenes whose lines rhyme get the rhyme tune</option>
+              <option value="on">🎶 On – this whole video is a rhyme</option>
+              <option value="off">Off – no rhyme tune</option>
+            </select>
+          </label>
+          <label class="span2" title="The studio composes this music itself, note by note (no recordings, no AI), so it is copyright-free and yours. Auto picks the music of every scene from the story: a playful tune, court music in a palace, fast music for a chase, tiptoe music when somebody is angry or afraid, slow music when it is sad. Choose a mood here and the whole video gets that music instead.">
+            Music made by the studio
+            <span class="row"><select name="scoreMood" id="scoreMood">
+              <option value="auto">✨ Auto – follows every scene of the story</option>
+              <option value="off">🔇 None – no background music in this video</option>
+              <option value="playful">😀 Playful cartoon tune</option>
+              <option value="happy">🌞 Happy (flute over a drone)</option>
+              <option value="royal">👑 Royal court</option>
+              <option value="chase">🏃 Fast – chase / action</option>
+              <option value="sneaky">🤫 Sneaky / tiptoe</option>
+              <option value="day">🍃 Calm day</option>
+              <option value="evening">🌇 Evening</option>
+              <option value="night">🌙 Night</option>
+              <option value="sad">😢 Sad</option>
+              <option value="tense">😨 Tense / scary</option>
+              <option value="rhyme">🎶 Rhyme tune (skipping, clear beat)</option>
+            </select>
+            <button type="button" class="ghost small listenbtn" id="scorePlay" title="Hear a short sample of this music before you make the video">▶ Listen</button></span>
+            <span class="muted small-text" id="scorePlayMsg" aria-live="polite"></span>
+          </label>
+          <label class="span2" title="How loud the studio's background music is under the voices. 100 % = the normal level; lower it for a quieter bed, raise it when the music should be heard more. It always dips while somebody speaks.">
+            Background music volume <span class="muted" id="scoreVolVal">100%</span>
+            <input type="range" name="scoreVolume" id="scoreVolume" min="0" max="250" step="5" value="100"
+              oninput="document.getElementById('scoreVolVal').textContent = this.value == 0 ? 'off' : this.value + '%'" />
+          </label>
+          <label class="span2">…or upload your own music (MP3, WAV, M4A…) <span class="muted small-text">– it then plays instead of the studio's music; use only music you have the rights to</span>
+            <span class="row"><input type="file" name="music" id="musicFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" />
+            <button type="button" class="ghost small danger hidden" id="musicRemove" title="Take this song out again">✕ Remove</button></span>
+          </label>
+          <label class="span2">…or a song from your asset library
+            <select name="musicAsset" id="musicAsset" title="Songs you imported in the 📚 Asset library (⬆ Import → Music)">
+              <option value="">— none —</option>
+            </select>
+          </label>
+          <label>Music plays
+            <select name="musicMode">
+              <option value="background">Under the whole video (quiet), loud in dance scenes</option>
+              <option value="dance">Only in “dance” scenes (the studio's music plays in the others)</option>
+            </select>
+          </label>
+          <label>Start the song at (seconds) <input type="number" name="musicStart" min="0" step="1" value="0" /></label>
+          <label>Music volume <span class="muted" id="volVal">80%</span><input type="range" name="musicVolume" min="5" max="100" value="80" /></label>
+          <audio id="musicPlayer" controls class="hidden"></audio>
+        </div>
+        <p class="muted small-text">Turn on <b>🎵 Dance to the music</b> in a scene: everybody in it dances on the beat of your song
+          (each character with its own moves). The song gets quieter automatically while someone is speaking.</p>
+      </details>
+
+      <details class="more">
+        <summary>More options (story idea, plain colour, your own background picture)</summary>
+        <div class="grid">
+          <label class="full">Story idea / explanation (optional – words like <i>forest, night, king, dance</i> help when a scene has no setting)
+            <textarea name="explanation" rows="2" placeholder="e.g. Clever Bholu outsmarts the king's minister"></textarea>
+          </label>
+          <label>Plain colour <input type="color" name="bgColor" value="#8ecae6" /></label>
+          <label class="span2">Background picture (PNG/JPG, for the background “My uploaded image”)
+            <span class="row"><input type="file" name="backgroundImage" id="bgImageFile" accept=".png,.jpg,.jpeg" />
+            <button type="button" class="ghost small danger hidden" id="bgImageRemove" title="Take this picture out again">✕ Remove</button></span>
+          </label>
+        </div>
+      </details>
+
+      </section>
+
+      <section class="card step" id="stepStory">
+      <div class="stephead"><span class="num">3</span><div><h2>Your story</h2>
+        <p class="muted">Start in one of three ways – then change anything in the scenes below.</p></div></div>
+      <div class="starters">
+        <div class="starter info">
+          <div class="st-icon">✍</div>
+          <b>Write it myself</b>
+          <p class="muted small-text">Add scenes, pick who is in them and type what they say. Movements are chosen from the words automatically.</p>
+        </div>
+        <label class="starter copy" title="Upload a video: its people, speech, scenes and timing are recreated">
+          <div class="st-icon">🎬</div>
+          <b>Copy a video</b>
+          <p class="muted small-text">Upload any video – the same story and scenes are made again. Play the parts with <b>your own characters</b> if you like.</p>
+          <span class="st-btn">⬆ Choose a video</span>
+          <input type="file" id="importFile" accept="video/*,.mp4,.mov,.mkv,.avi,.webm,.m4v,.3gp,.wmv,.flv,.mpg" />
+        </label>
+        <button type="button" class="starter mic" id="micStory" title="Speak your story into the microphone – it is written down in the scenes. “Raju says …” becomes Raju's line.">
+          <div class="st-icon">🎤</div>
+          <b>Tell the story</b>
+          <span class="muted small-text">Speak it into the microphone (computer, phone or tab) – it is written down in the scenes.
+            “Raju says …” becomes Raju's line. The browser asks for permission to use the microphone the first time.</span>
+          <span class="st-btn">🎤 Start speaking</span>
+        </button>
+        <button type="button" class="starter" id="draftStart" aria-expanded="false" aria-controls="draftBox"
+          title="Paste a story written as normal text – it is split into scenes for you to check">
+          <div class="st-icon">📝</div>
+          <b>Paste a whole story</b>
+          <span class="muted small-text">Write or paste the story as normal text (English, Hindi or Bengali). It is split into scenes with the characters,
+            places, objects and dialogue – you check and change everything before the video is made.</span>
+          <span class="st-btn">📝 Paste a story</span>
+        </button>
+        <button type="button" class="starter" id="libStart"
+          title="Opens the 📚 Stories page: every story of your story sites, free and copyright-checked">
+          <div class="st-icon">📖</div>
+          <b>Choose a ready story</b>
+          <span class="muted small-text">The 📚 Stories page lists every story of your story sites. Choose one, check its characters
+            and voices, confirm – it is animated sentence by sentence to its end.</span>
+          <span class="st-btn">📚 Open Stories</span>
+        </button>
+        <div class="starter info">
+          <div class="st-icon">📚</div>
+          <b>Use an example</b>
+          <p class="muted small-text">Load a ready story below and change it, or save your own story as an example.</p>
+        </div>
+      </div>
+      <!-- 🛡 Copy a video: what the studio makes new, so the copy is your own -->
+      <div class="copyopts" id="copyOpts" role="group" aria-label="What is made new when a video is copied">
+        <b>🎬 When I copy a video, make these new:</b>
+        <label class="check" title="The people get new names from the studio's name list instead of names after the video"><input type="checkbox" id="copyNames" /> Character names</label>
+        <label class="check" title="The people get new clothes, colours and hair from the studio instead of the ones measured in the video (the body type stays: man, child, old …)"><input type="checkbox" id="copyLooks" checked /> Character pictures (clothes, colours)</label>
+        <label class="check" title="Every place of the video becomes another place of the same kind (a village becomes fields, a room a school …)"><input type="checkbox" id="copyScenes" /> Places of the scenes</label>
+        <label class="check" title="Every line keeps the voice of the video itself (cut out of its sound); the drawn people move their lips to it. Unticked: the studio's own voices speak the lines."><input type="checkbox" id="copySound" checked /> 🔊 Keep the voices of the video</label>
+        <span class="muted small-text">Always new, whatever you tick: the drawings, voices, music and sounds are made by the studio – nothing is taken out of the video. The spoken words stay the video's: press <b>✍ Own words</b> above the scenes to tell them in other words. Untick a box to keep that part as in the video.</span>
+      </div>
+      <!-- 📝 a whole story → scenes (Phase 4): word lists on this PC, no AI service -->
+      <div id="draftBox" class="analysis draftbox hidden">
+        <label for="draftText"><b>Your story</b> <span class="muted small-text">– put what people say in quotes: “Who is there?” Ramu shouted.
+          A blank line starts a new part of the story.</span></label>
+        <textarea id="draftText" rows="8" placeholder="A poor farmer named Ramu was travelling through a dark forest with his two oxen. Suddenly, he heard a strange sound coming from behind a tree.
+“Who is there?” Ramu shouted.
+
+The next morning, Ramu reached the village and told the king everything."></textarea>
+        <div class="row wrap">
+          <button type="button" class="primary inline" id="draftGo">✨ Make the scenes</button>
+          <span class="muted small-text">Made on this PC from word lists – no AI service, nothing is sent anywhere. It does not invent dialogue:
+            only what is in quotes is spoken by the characters, the rest is read by the narrator.</span>
+        </div>
+        <p id="draftError" class="error hidden"></p>
+        <div id="draftReport" class="draftreport hidden" aria-live="polite"></div>
+      </div>
+      <!-- 📖 a story from the story site (js/storylib.js, Services/StoryLibrary.cs): choose → read → confirm → animated to the end -->
+      <!-- (the story list itself is the 📚 Stories page: #tab-stories) -->
+      <!-- copy a video: progress and the result (right under the "Copy a video" card) -->
+      <div id="importBox" class="analysis importbox hidden" aria-live="polite">
+        <div class="an-head"><span id="imIcon">⏳</span> <b id="imTitle">Copying the video…</b>
+          <button type="button" id="imCancel" class="ghost small danger imcancel hidden" title="Stop the upload / the copying">✕ Cancel</button></div>
+        <div class="dl-track"><div id="imFill" class="dl-fill"></div></div>
+        <p id="imMsg" class="muted small-text"></p>
+        <div id="imSummary" class="imsummary hidden"></div>
+        <div id="imUnclear" class="imunclear"></div>
+        <div id="imChars" class="imchars"></div>
+        <ul id="imNotes" class="an-notes"></ul>
+        <div id="imActions" class="row wrap hidden">
+          <button type="button" class="ghost" id="imGoScenes" title="Optional: look at the scene cards (places, lines, camera) and change them before the video is made">🎞 Look at the scenes first (optional)</button>
+          <button type="button" class="primary inline" id="imGoCreate" title="The characters above are right: create the video now, with the same scenes, lines and timing. Nothing else has to be filled in.">✅ Confirm – create the video</button>
+          <button type="button" class="ghost hidden" id="imOriginal" title="The lines are said as they are heard in the video. Press to tell them in our own words instead (and again to go back).">✍ Our own words</button>
+        </div>
+      </div>
+      <div class="samples" id="samples">
+        <span class="muted">Examples:</span>
+        <!-- filled by app.js: built-in examples + your saved stories, each with × to delete -->
+      </div>
+      <input type="hidden" name="looks" id="looksField" value="{}" />
+      <input type="hidden" name="standins" id="standinsField" value="{}" />
+      <!-- 📌 a story from the story site: where it was collected from (kept with the video; empty for your own story) -->
+      <input type="hidden" name="storySource" id="storySourceField" value="" />
+      <!-- ⏱ "no gaps" between lines and scenes (set on the 📚 Stories page; "on" = only a breath between two lines) -->
+      <input type="checkbox" name="tightPauses" id="tightPausesField" value="on" class="hidden" />
+
+      <div class="row between h2row">
+        <h3 class="subhead">🎞 Scenes</h3>
+        <span class="row histbtns">
+          <button type="button" class="ghost small" id="storyUndo" disabled title="Undo the last change of the story (Ctrl+Z)">↶ Undo</button>
+          <button type="button" class="ghost small" id="storyRedo" disabled title="Redo (Ctrl+Y)">↷ Redo</button>
+          <button type="button" class="ghost small" id="storyRetell" title="Say every line in other words (words that mean the same, openers, tag questions) – ↺ Undo brings the old lines back">✍ Own words</button>
+        </span>
+        <div class="seg" role="group" aria-label="Editor">
+          <button type="button" class="segbtn active" data-mode="board">🎞 Scene cards</button>
+          <button type="button" class="segbtn" data-mode="text">✍ Script text</button>
+        </div>
+      </div>
+      <!-- ✨ Auto design: the computer chooses places, characters and objects from the story (word lists on this PC, no AI) -->
+      <div id="autoBar" class="autobar" role="group" aria-label="Auto design: let the computer decide from the story">
+        <div class="ab-head">
+          <b>✨ Auto design</b>
+          <span class="muted small-text">The computer reads your story and chooses and designs these by itself. Anything you choose yourself
+            always stays. Untick a part to do it by hand – what was chosen so far is kept for you to change.</span>
+        </div>
+        <div class="ab-switches">
+          <label class="abswitch" title="Ticked: the place (village, forest, palace, fields …) and the time of day of every scene come from its words. You can still pick a place on any scene card.">
+            <input type="checkbox" id="autoPlaces" checked /> 🏞 Places &amp; time of day</label>
+          <label class="abswitch" title="Ticked: the people and animals the story tells about join each scene. Characters from your library are used first; new ones are designed for their role (farmer, king, witch, old man …) and for how the story describes them (old, fat, poor, rich, holding a stick …).">
+            <input type="checkbox" id="autoPeople" checked /> 🧑 Characters &amp; animals</label>
+          <label class="abswitch" title="Ticked: the things the story tells about (lamp, cart, well, axe, gold, tent …) are drawn in the scene. What you add yourself is always kept.">
+            <input type="checkbox" id="autoThings" checked /> 🪔 Objects</label>
+        </div>
+        <div id="autoSummary" class="ab-summary small-text hidden" aria-live="polite"></div>
+      </div>
+      <div id="sceneBulk" class="scenebulk hidden">
+        <span id="bulkCount" class="muted small-text" aria-live="polite"></span>
+        <button type="button" class="ghost small" id="bulkAll" title="Ticks every scene card">☑ Tick all</button>
+        <button type="button" class="ghost small" id="bulkNone" title="Removes every tick">☐ Untick all</button>
+        <button type="button" class="ghost small danger" id="bulkDel" disabled>🗑 Delete ticked scenes</button>
+      </div>
+      <div id="board" class="board"></div>
+      <button type="button" id="addScene" class="ghost addscene">➕ Add scene</button>
+
+      <div id="textMode" class="hidden">
+        <p class="muted help">
+          Blank line = new scene. Tags: <code>[bg=village]</code> <code>[time=night]</code>
+          <code>[cast=Raju:walk, Tuni, Kalu:run]</code> <code>[props=tree*2:left, well]</code>.
+          ✨ Auto: leave a tag out, or write <code>auto</code> in it (<code>[cast=auto, Raju]</code>, <code>[props=auto]</code>) and the computer
+          adds who and what the story tells about; <code>[cast=none]</code> / <code>[props=none]</code> = nothing by itself.
+          Dialogue: <code>Raju: text</code>, <code>Tuni (laugh): text</code>, <code>Narrator: text</code>.
+        </p>
+        <textarea name="script" id="script" rows="16" class="script"></textarea>
+      </div>
+
+      <div class="row between">
+        <span><span id="count" class="muted">0 characters</span> · <b id="totalDur" class="muted">≈ 0 s</b></span>
+        <span id="planInfo" class="muted"></span>
+      </div>
+      <div id="planNotes" class="notes hidden"></div>
+      </section>
+
+      <section class="card step create" id="stepCreate">
+      <div class="stephead"><span class="num">4</span><div><h2>Create the video</h2>
+        <p class="muted">Voices, lip-sync and the movements are made automatically. The video appears under “Your videos”.</p></div></div>
+      <p id="toolWarning" class="warning hidden"></p>
+      <p id="formError" class="error hidden"></p>
+      <button id="submitBtn" class="primary big" type="submit">🎥 Create video</button>
+      </section>
+    </form>
+
+    <section class="card jobs">
+      <h2>📺 Your videos</h2>
+      <div id="jobs" class="joblist"><p class="muted">No videos yet. Build a story and press “Create video”.</p></div>
+    </section>
+  </main>
+
+  <!-- ===================================================== CHARACTERS -->
+  <!-- ===================================================== 📚 STORIES (js/storylib.js, Services/StoryLibrary.cs) -->
+  <main id="tab-stories" class="storiespage hidden">
+    <section class="card stlist">
+      <div class="stephead"><span class="num">1</span><div><h2>Choose a story</h2>
+        <p class="muted">Every story of your story sites. All of them are checked for copyright before they come into this list.</p></div></div>
+      <button type="button" class="primary stownbtn" id="stOwnBtn" title="Write a story yourself, or copy it from anywhere and paste it here – the studio makes the video from it">✍ My own story – write or paste it</button>
+      <div class="stfilter">
+        <select id="stSource" aria-label="Story site"><option value="">All story sites</option></select>
+        <input id="stSearch" type="search" placeholder="🔎 Find a story by its name…" autocomplete="off" />
+      </div>
+      <p id="stCount" class="muted small-text"></p>
+      <div id="stList" class="ststories" role="listbox" aria-label="Stories"><p class="muted">Reading the story sites…</p></div>
+
+      <div class="stsites"><button type="button" class="ghost" id="stManage" title="Opens ⚙ Settings → 📚 Story sites: add a site, change its address, remove it">⚙ Story sites – add, change, remove</button>
+        <span id="stSiteNote" class="muted small-text"></span></div>
+    </section>
+
+    <section class="card stplan">
+      <div id="stEmpty" class="stempty">
+        <div class="st-icon">📖</div>
+        <b>Choose a story on the left – or press “✍ My own story” there and paste yours</b>
+        <p class="muted">You then see its text, where it was collected from, its characters and places, and you choose the voices and the look.
+          Change nothing and press Confirm: the studio decides every character, background and object from the words by itself.</p>
+      </div>
+      <!-- ✍ a story of your own: written or pasted here, then read exactly like a story of a story site (js/storylib.js) -->
+      <div id="stOwn" class="stown hidden">
+        <div class="stephead"><span class="num">✍</span><div><h2>My own story</h2>
+          <p class="muted">Paste the whole story below and press <b>📖 Read my story</b>. The studio reads it, finds its characters and places, and
+            <b>✅ Confirm</b> further down makes the video – a long story as several videos, one after the other.</p></div></div>
+        <label class="stownname">Name of the story (empty = taken from the story)
+          <input type="text" id="stOwnTitle" maxlength="120" autocomplete="off" placeholder="e.g. টুনটুনি আর বোকা বিড়াল" /></label>
+        <textarea id="stOwnText" rows="14" maxlength="60000" spellcheck="false" aria-label="Your story"
+          placeholder="Paste or write the story here – Bengali, Hindi or English.&#10;&#10;Plain text works: every paragraph is read as it is.&#10;&#10;A story written in parts is understood too – each heading on a line of its own:&#10;শিরোনাম / Title&#10;শুরুর চমক / Hook  (told first)&#10;চরিত্র / Characters  (Name: how they look)&#10;গল্প / Story&#10;দৃশ্য ১ / Scene 1  … the words of the scene …&#10;ছবি: / Picture:  what the picture of that scene shows (not read aloud)&#10;শিক্ষা / Moral  (told at the end)&#10;থাম্বনেইল / Thumbnail,  বিবরণ / Description  (kept for you, not read aloud)"></textarea>
+        <div class="stownrow">
+          <label class="stradio"><input type="checkbox" id="stOwnHook" checked> Tell the opening (শুরুর চমক / Hook) first</label>
+          <label class="stradio"><input type="checkbox" id="stOwnMoral" checked> Tell the moral (শিক্ষা) at the end</label>
+        </div>
+        <div class="stownrow">
+          <button type="button" class="primary" id="stOwnRead">📖 Read my story</button>
+          <button type="button" class="ghost small" id="stOwnClear" title="Empties the box">✕ Clear</button>
+          <span id="stOwnMsg" class="muted small-text" aria-live="polite"></span>
+        </div>
+        <div id="stOwnFound" class="stownfound small-text"></div>
+      </div>
+      <div id="libRead" class="hidden">
+        <div class="stephead"><span class="num">2</span><div><h2 id="stTitle">Story</h2>
+          <p id="libInfo" class="muted"></p></div></div>
+        <p id="libLicence" class="small-text liblicence"></p>
+        <p id="libFrom" class="small-text libfrom"></p>
+        <details class="sttext" open><summary><b>📄 The story as it will be told</b></summary>
+          <textarea id="libText" rows="9" readonly aria-label="The story as it will be told"></textarea></details>
+
+        <h3 class="sthead">How much of it</h3>
+        <div class="stmuch">
+          <label class="stradio"><input type="radio" name="stMuch" value="all" checked> The complete story</label>
+          <label class="stradio"><input type="radio" name="stMuch" value="some"> Only the parts I tick</label>
+        </div>
+        <div id="stParts" class="stparts"></div>
+
+        <h3 class="sthead">Characters and places found in the story <button type="button" class="ghost small" id="stCheck" title="Reads the chosen parts again">↻ Check again</button></h3>
+        <p class="muted small-text">The studio reads every sentence of the chosen parts. Change nothing and each character gets a body, clothes and a
+          voice that fit its role by itself (✨ Auto). <b>Played by</b>: one of your own characters (with its picture and voice) plays the part.
+          <b>Voice</b>: the voice that speaks every line of that character – your own recorded voices are chosen with the voice engine “🎙 My voices” below.</p>
+        <div id="stCast" class="stcast"><p class="muted">Choose a story first.</p></div>
+        <div id="stPlaces" class="stplaces small-text"></div>
+
+        <h3 class="sthead">🖼 Scenes – who speaks each line, and the picture where you want to</h3>
+        <p class="muted small-text"><b>🗣 Who speaks:</b> in front of every line there is a list – leave it on ✨ and the line is spoken as the studio read the story
+          (the narrator tells it; what stands in quotes is said by the character). Choose a <b>character</b> there and that character says the line on screen,
+          in its own voice with a moving mouth, instead of the narrator – or choose <b>🎙 Narrator</b> for a line a character would have said.<br>
+          <b>🎬 The director:</b> the studio follows where everybody is and what they do – who walks home is at home afterwards, who falls asleep lies in a bed at home
+          (unless the story says “under the tree”), and a sentence is cut where the place changes, so each part has its own picture. Its decisions are in the notes of the story.<br>
+          <b>🎬 Several steps in one line or scene:</b> write them in a picture box divided by <b>&gt;&gt;</b> –
+          <i>in the field, Raju walks &gt;&gt; at home, Raju comes in &gt;&gt; in the room at night, Raju sleeps on the bed</i> – and that line is cut into as many pieces, each with its own place, people and movement.<br>Every scene the studio made from the chosen parts, in order. Next to each scene and each line there is a box:
+          write what the picture should show – the background, the people and how they look, the things – in plain words or like a prompt.
+          <b>Empty box = the studio decides from the story's words</b> (✨ Auto). What you write is drawn as written and comes before the studio's own choice.
+          The studio draws with its own rules, not with a picture AI: it uses the places, people, clothes, objects, time of day and camera shots it knows, and says in the video's log what it took from your words.
+          <span id="stPicCount" class="stpiccount"></span></p>
+        <div id="stScenes" class="stscenes"><p class="muted">Choose a story first.</p></div>
+
+        <h3 class="sthead">Narrator and voices</h3>
+        <div class="stgrid">
+          <label>Language of the story <select data-field="language"></select></label>
+          <label>Narrator voice <select id="stNarrator" data-field="narratorVoice"></select></label>
+          <label>Voice engine <select id="stEngine" data-field="ttsEngine"></select></label>
+        </div>
+
+        <!-- 🎵 the same music and sound choices as on "Make a video" (they ARE those fields: changed here = changed there) -->
+        <h3 class="sthead">🎵 Music and sounds</h3>
+        <p class="muted small-text">The same choices as on the Make-a-video page. Leave them as they are and the studio decides from the story:
+          the music follows every scene, a rhyme gets its own tune, and sounds are put where the picture has them.</p>
+        <div class="stgrid">
+          <label title="The studio composes this music itself (no recordings). Auto follows every scene of the story; choose a mood and the whole video gets that music; None = no background music.">Background music
+            <select data-field="scoreMood"></select></label>
+          <label title="A scene whose lines rhyme gets a rhyme tune with a clear beat. Auto = found from the words; On = this whole story is a rhyme; Off = never.">🎶 Rhymes – a tune of their own
+            <select data-field="rhymeMusic"></select></label>
+          <label title="How loud the studio's background music is under the voices (100 = normal, 0 = off). It always dips while somebody speaks.">Background music volume (0–250 %)
+            <input type="number" data-field="scoreVolume" min="0" max="250" step="5"></label>
+          <label title="A song you imported in the 📚 Asset library (⬆ Import → Music). It then plays instead of the studio's music. To upload a new song file, use the Make-a-video page.">…or a song from your asset library
+            <select data-field="musicAsset"></select></label>
+          <label title="How your own song is used">Your song plays <select data-field="musicMode"></select></label>
+          <label title="How loud your own song is (5–100 %)">Your song's volume (%) <input type="number" data-field="musicVolume" min="5" max="100" step="5"></label>
+        </div>
+        <div class="stchecks">
+          <label class="check" title="The master switch for all the sounds below"><input type="checkbox" data-field="sfx"> 🔊 Sound effects</label>
+          <label class="check"><input type="checkbox" data-field="sfx_steps"> 👣 footsteps</label>
+          <label class="check"><input type="checkbox" data-field="sfx_moves"> 🤸 jumps, falls, claps</label>
+          <label class="check"><input type="checkbox" data-field="sfx_fight"> 🥊 fighting hits</label>
+          <label class="check"><input type="checkbox" data-field="sfx_scary"> 😱 scary (heartbeat, eerie swell)</label>
+          <label class="check"><input type="checkbox" data-field="sfx_sleep"> 😴 sleeping breath</label>
+          <label class="check"><input type="checkbox" data-field="sfx_animals"> 🐾 animal &amp; bird calls</label>
+          <label class="check" title="Sad, angry, whisper, shout – from the words of each line"><input type="checkbox" data-field="emotion"> 🎭 Feeling in the voices</label>
+          <label class="check" title="A line you recorded yourself gets the character's kind of voice"><input type="checkbox" data-field="fitRecordings"> 🎙 My recordings fit each character</label>
+        </div>
+
+        <h3 class="sthead">Look and finish</h3>
+        <div class="stgrid">
+          <label>Type of cartoon <select id="stStyle"></select></label>
+          <label>Quality <select id="stQuality" data-field="quality"></select></label>
+          <label>Shape <select id="stAspect" data-field="aspect"></select></label>
+          <label>Frames per second <select data-field="fps"></select></label>
+          <label>Video format <select data-field="codec"></select></label>
+          <label title="Empty = as long as the story needs. Extra time is spread over the scenes.">Video length (minutes) <input type="number" data-field="targetMinutes" min="0" max="180" step="0.5" placeholder="as the story needs"></label>
+        </div>
+        <div class="stchecks">
+          <label class="check" title="Every sentence becomes a line of its own: its own voice clip, its own camera shot and its own moment in the drawing"><input type="checkbox" id="stSentence" checked> ✏ One picture moment for every sentence</label>
+          <label class="check" title="As the studio reads a story, what it tells about somebody is given to that character (own voice, moving mouth) and only sentences about nobody are told by the narrator. Tick this to have the narrator tell everything that is not somebody's own speech – the characters then say only their own words."><input type="checkbox" id="stNarrator"> 🎙 The narrator tells the story</label>
+          <label class="check" title="Only a breath between two sentences (0.12 s) and two scenes (0.3 s) instead of 0.3 s and 0.6 s – the story is told without silences. The mouths and the picture stay on the voice either way."><input type="checkbox" id="stTight" checked> ⏱ No gaps between sentences</label>
+          <label class="check" title="ffmpeg after the drawing: colour grade, crisp lines, clear voices, YouTube loudness"><input type="checkbox" data-field="polish"> ✨ Finishing touch (ffmpeg)</label>
+          <label class="check" title="Clouds drift, trees and bamboo sway, open hair stirs, rivers and the sea have moving waves"><input type="checkbox" data-field="water"> 🍃 Living places</label>
+          <label class="check" title="The background and the characters as their own videos in the DaVinci Resolve package (2D, bigger package)"><input type="checkbox" data-field="layers"> 🎬 Separate layers for Resolve</label>
+          <label class="check" title="A second copy of the video with real depth and light, made with Blender (takes extra time)"><input type="checkbox" data-field="blenderDepth"> 🎥 Blender depth &amp; light copy</label>
+          <label class="check" title="The pictures the story has on its site are looked at for the light and colours only – never shown, never redrawn"><input type="checkbox" id="settingsSitePics"> 🖼 Story's pictures as reference</label>
+        </div>
+        <label class="stdirection">Your direction for the whole video (optional)
+          <textarea id="stDirection" data-field="explanation" rows="2" placeholder="e.g. a dark village night, slow and scary – or leave empty and the studio decides from the words"></textarea></label>
+
+        <div class="stgo">
+          <button type="button" class="primary inline" id="libGo">✅ Confirm – animate this story</button>
+          <button type="button" class="ghost" id="libCards" title="Optional: puts the first chosen part on the scene cards of “Make a video”, where you can change every place, character and line before you press Create video">🎞 Look at the scene cards first</button>
+          <button type="button" class="ghost small danger hidden" id="libStop" title="Do not start the parts that have not been started yet">✕ Stop</button>
+        </div>
+      </div>
+      <p id="libMsg" class="muted small-text" aria-live="polite"></p>
+      <p id="libError" class="error hidden"></p>
+    </section>
+  </main>
+
+  <main id="tab-characters" class="charpage hidden">
+    <div class="card">
+      <div class="row between wrap">
+        <div class="filters" id="charFilters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="people">People</button>
+          <button class="chip" data-filter="animals">Animals</button>
+          <button class="chip" data-filter="birds">Birds</button>
+          <button class="chip" data-filter="mine">Made by me</button>
+          <input id="charSearch" type="search" placeholder="Search name…" />
+        </div>
+        <div class="row">
+          <button type="button" class="ghost" id="drawAll">🖼 Draw missing pictures</button>
+          <button type="button" class="ghost" id="randomChar">🎲 Random character</button>
+          <button type="button" class="primary inline" id="newChar">➕ New character</button>
+        </div>
+      </div>
+      <p class="muted">Every character keeps its look and voice in all your videos. Use the <b>name</b> in the story
+        (<code>Raju: …</code>) or pick it in the scene editor. Built-in characters can be changed too (“Reset” brings the original back).</p>
+      <p id="drawStatus" class="muted"></p>
+      <!-- ☑ several characters at once: tick the box on each card, then delete them together -->
+      <div id="charBulk" class="bulkbar" role="group" aria-label="Selected characters">
+        <button type="button" class="ghost small" id="charSelAll" title="Tick every character shown below (the filter and the search decide which are shown)">☑ Select all shown</button>
+        <span id="charSelCount" class="muted">Tick the box on a card to select it.</span>
+        <button type="button" class="ghost small hidden" id="charSelNone">Clear</button>
+        <button type="button" class="ghost small danger hidden" id="charSelDelete">🗑 Delete selected</button>
+      </div>
+      <div id="charGrid" class="chargrid"></div>
+    </div>
+  </main>
+
+  <!-- ===================================================== 📚 ASSET LIBRARY -->
+  <main id="tab-assets" class="assetpage hidden">
+    <div class="card">
+      <div class="row between wrap">
+        <div class="filters" id="assetTypes" role="group" aria-label="Asset type"></div>
+        <input id="assetSearch" type="search" placeholder="Search: night forest, cart, king, scared…" aria-label="Search assets" />
+      </div>
+      <p class="muted">Everything the studio can reuse, saved permanently in the database <b>Animation_DB</b>. Every change to a
+        character becomes a new <b>version</b> (old versions are kept). <b>🔒 Lock</b> approves an identity: a locked character
+        cannot be changed by mistake until it is unlocked here.</p>
+      <!-- 🎨 create an asset from words (with or without a picture): several moving previews to choose from -->
+      <details class="importbox makebox" id="assetMakeBox" open>
+        <summary>🎨 Create an asset – describe it in words (with or without a picture), see moving previews, keep the one you like</summary>
+        <form id="makeForm" class="importform">
+          <div class="row wrap wide" style="flex-basis:100%">
+            <label>What is it? <select name="kind" id="makeKind">
+              <option value="auto">✨ Auto – the studio works it out from your words</option>
+              <option value="place">🏞 A place (a whole scene / background)</option>
+              <option value="character">🧍 A character (a person or an animal)</option>
+              <option value="object">📦 An object (one thing)</option></select></label>
+            <button type="button" class="ghost small" id="makeTemplate" title="Puts a short form into the box below – fill in the lines you need, leave the others empty">📋 Use the template</button>
+          </div>
+          <label class="wide">What is it, and how should it be drawn?
+            <textarea name="text" id="makeText" rows="6" placeholder="Write as much as you like – a few words or a whole prompt. e.g. “an old wooden boat with a small cabin”, “a red flag on a bamboo pole”, or “Design supernatural ghost characters for a Bengali folklore horror animation: skeletal beings, dark silhouettes with unclear faces…”"></textarea></label>
+          <label class="wide">What should it do?
+            <textarea name="does" id="makeDoes" rows="2" placeholder="e.g. “bobs gently on the water”, “sways in the wind”, “the flame flickers”, “turns round”, “stands still” – as long as you like"></textarea></label>
+          <label>A picture of it (optional) <input type="file" name="file" id="makeFile" accept=".png,.jpg,.jpeg,.webp" /></label>
+          <div class="row wrap"><button type="submit" class="primary inline" id="makeGo">🎨 Show me the drawings</button>
+            <span class="muted" id="makeMsg" aria-live="polite"></span></div>
+          <p class="muted small-text"><b>A place</b> (“a village beside a dried-up canal, mud houses, bamboo, evening light, mist”) is painted
+            as a whole scene and saved with the places. <b>A character</b> (“an old fisherman, dark skin, white moustache, blue lungi, a
+            gamchha on his shoulder”) is put together from the studio's own bodies, clothes and hair and saved in My characters.
+            <b>An object</b> (“a red flag on a pole”, “an old boat”) is drawn in the colour you name and saved with its movement. Everything
+            is drawn in the studio's realistic 2D story style. After the drawings appear the studio says what it understood and what it had to leave out.<br>
+            With a picture: the studio draws its own cartoon of it a few ways – nothing of your picture is kept.
+            Without a picture: the studio draws it itself when your words name something it knows how to draw (a boat, a flag, a lamp, a
+            cart, a tree, a train …) – it will say so when it does not. The movement is read from your words; you can change it before
+            saving. Everything is made on this PC by the studio's own drawing code (no AI, nothing is sent anywhere – unless you
+            saved an AI key in ⚙ Settings).<span id="makeAiHint"></span></p>
+        </form>
+        <div id="makeResult" class="hidden">
+          <div class="row wrap" style="margin:8px 0">
+            <b id="makeFrom"></b>
+            <label id="makeMotionWrap">What it does <select id="makeMotion"></select></label>
+          </div>
+          <p id="makeNote" class="muted small-text hidden"></p>
+          <div id="makeItems" class="makeitems"></div>
+          <div class="row wrap" style="margin-top:10px">
+            <label>Name <input id="makeName" maxlength="60" placeholder="e.g. Old boat" /></label>
+            <label title="The words that bring this asset into a story – English, Hindi or Bengali, as many as you like, separated by commas. When the studio knows what the thing is, its own words for it in all three languages are added by themselves.">🏷 Words that mean it (any language) <input id="makeTags" maxlength="300" placeholder="boat, nouka, নৌকা, नाव" /></label>
+            <button type="button" class="primary inline" id="makeSave" disabled>💾 Save the chosen one in the library</button>
+          </div>
+          <p class="muted small-text">Every asset gets its own 🔖 code and its 🏷 words: wherever a story (or a picture box) names one of the words – in English, Hindi or Bengali – or the code, this asset is drawn. Click the drawing you like, give it a name, and save. It is kept as a see-through PNG picture with its
+            movement – the format the scenes use for objects – and you can put it in any scene from then on:
+            <code>[props=Old boat:left]</code> or “＋ Add object” on a scene card.</p>
+        </div>
+      </details>
+      <!-- 📦 a copyright-free (CC0) pack from the internet: licence checked, pictures chosen, redrawn in the studio's style -->
+      <details class="importbox" id="assetPackBox">
+        <summary>📦 Bring in a copyright-free pack from the internet (CC0 only) – places and objects</summary>
+        <form id="packForm" class="importform">
+          <label class="wide">Link of the pack's page
+            <input type="url" name="url" id="packUrl" placeholder="https://opengameart.org/content/…   or   https://github.com/owner/repository" /></label>
+          <label>… or the zip / picture you downloaded yourself <input type="file" name="file" id="packFile" accept=".zip,.png,.jpg,.jpeg,.webp" /></label>
+          <label class="lookupswitch wide hidden" id="packConfirmWrap"><input type="checkbox" name="confirm" id="packConfirm" value="1" />
+            I read the licence on the page myself: it is CC0 / public domain (or the pictures are my own)</label>
+          <div class="row wrap"><button type="submit" class="primary inline" id="packGo">📦 Check the licence and open the pack</button>
+            <span class="muted" id="packMsg" aria-live="polite"></span></div>
+          <p class="muted small-text">The studio reads the page and lets a pack in only when its licence is <b>CC0 / public domain</b> (free for any
+            use, no credit). Packs that ask for credit, “share-alike”, or forbid passing the files on are refused. OpenGameArt pages and
+            GitHub repositories are downloaded by the studio; itch.io does not let programs read its pages – download the pack there in your
+            browser and choose the zip here together with the page's link. Only pictures are taken out of a pack. Characters are not brought
+            in: a downloaded figure cannot speak, move its lips or do the studio's movements.</p>
+        </form>
+        <div id="packMembers" class="hidden"></div>
+        <div id="packResult" class="hidden">
+          <p id="packInfo"></p>
+          <div class="row wrap" style="margin:6px 0">
+            <label class="lookupswitch"><input type="checkbox" id="packRedraw" checked /> ✏ Draw the studio's own version of each picture (recommended:
+              the same look as the rest of your videos, and none of the downloaded picture is in them)</label>
+            <button type="button" class="ghost small" id="packAll">Tick all</button>
+            <button type="button" class="ghost small" id="packNone">Untick all</button>
+          </div>
+          <div id="packItems" class="packitems"></div>
+          <div class="row wrap" style="margin-top:10px">
+            <button type="button" class="primary inline" id="packAdd" disabled>➕ Add the ticked pictures to the library</button>
+            <span class="muted" id="packAddMsg" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+      <details class="importbox" id="assetImportBox">
+        <summary>✏ Add a new object or place – from a photo or a 3D model (or import a picture / song)</summary>
+        <form id="importForm" class="importform">
+          <label>What is it
+            <select name="type" id="importType">
+              <option value="prop" selected>🪔 An object – placed in scenes (a cart, a pot, a lamp, a boat…)</option>
+              <option value="environment">🏞 A place – a scene background</option>
+              <option value="music">🎵 Music – a song for your videos</option>
+            </select></label>
+          <fieldset class="howimport" id="importHow">
+            <legend>How</legend>
+            <label class="check"><input type="radio" name="redraw" value="1" checked /> <span><b>✏ Draw our own version</b> (recommended) –
+              the studio draws a new cartoon of it in its own style: its own colours, shapes, shading and ink lines. Nothing of
+              your photo or model is kept, so the result is the studio's own artwork.</span></label>
+            <label class="check"><input type="radio" name="redraw" value="0" /> <span>Use my picture exactly as it is
+              (only for pictures you made or may use)</span></label>
+          </fieldset>
+          <label>Photo or 3D model <input type="file" name="file" id="assetImportFile" required
+            accept=".png,.jpg,.jpeg,.webp,.glb,.gltf,.obj,.fbx,.stl,.ply" /></label>
+          <label>Name <input name="name" id="importName" maxlength="60" placeholder="e.g. Clay pot" required /></label>
+          <label>Tags <input name="tags" maxlength="200" placeholder="kitchen, village, clay" /></label>
+          <label class="wide">Description (optional) <input name="description" maxlength="300" /></label>
+          <div class="row wrap"><button type="submit" class="primary inline" id="importGo">✏ Draw it</button>
+            <span class="muted" id="importMsg" aria-live="polite"></span></div>
+          <div id="importResult" class="importresult hidden"></div>
+          <p class="muted small-text">✏ Drawing works on this PC (no AI service, nothing is sent anywhere) and takes a few seconds
+            (a 3D model about 10 s). A photo with one clear object works best – or a PNG with a see-through background. Doing it again
+            under the same name makes a <b>new version</b> (the old ones stay, and videos keep the version they used). Use it in a story
+            with <code>[props=Clay pot:left]</code> or <code>[bg=My ghat]</code>, or on the scene cards. Places and objects are drawn by the
+            2D cartoon types. <b>Note:</b> drawing a famous character, logo or brand in our style still copies its design – use it for
+            ordinary things.</p>
+        </form>
+      </details>
+
+      <p id="assetStatus" class="muted" aria-live="polite"></p>
+      <!-- ☑ several assets at once: switch selecting on, click the cards, then delete them together -->
+      <div id="assetBulk" class="bulkbar" role="group" aria-label="Selected assets">
+        <button type="button" class="ghost small" id="assetSelMode" aria-pressed="false" title="Switch on to pick several assets: a click on a card then ticks it instead of opening it">☑ Select several</button>
+        <button type="button" class="ghost small hidden" id="assetSelAll" title="Tick every asset shown below">Select all shown</button>
+        <span id="assetSelCount" class="muted hidden"></span>
+        <button type="button" class="ghost small hidden" id="assetSelNone">Clear</button>
+        <button type="button" class="ghost small danger hidden" id="assetSelDelete">🗑 Delete selected</button>
+      </div>
+      <div class="assetwrap">
+        <div id="assetGrid" class="assetgrid"></div>
+        <aside id="assetDetail" class="assetdetail hidden" aria-live="polite"></aside>
+      </div>
+      <div class="row"><button type="button" class="ghost hidden" id="assetMore">Show more</button></div>
+    </div>
+  </main>
+
+  <!-- ===================================================== 🔔 CLIPS -->
+  <main id="tab-clips" class="clipspage hidden">
+    <div class="clipgrid">
+      <section class="card clipcard">
+        <h2>🔔 Subscribe · Like · Share animation</h2>
+        <p class="muted small-text">A small animated card to put on your videos: your logo and channel name, a Subscribe button that gets
+          clicked, a ringing bell, a like and a share – with a sweet sound. Drawn and made by the studio's own code (no YouTube logo,
+          no downloaded sound), so it is yours.</p>
+        <form id="subForm" class="clipform">
+          <label>Channel name <input name="channel" maxlength="40" value="My Channel" required /></label>
+          <label>Small line under it (optional) <input name="tagline" maxlength="60" placeholder="New stories every week" /></label>
+          <label>Logo (optional – PNG / JPG; else your initials) <input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp" /></label>
+          <label>Button colour <input type="color" name="accent" value="#e53935" /></label>
+          <label>Button text <input name="subscribeLabel" maxlength="24" value="SUBSCRIBE" /></label>
+          <label>After the click <input name="subscribedLabel" maxlength="24" value="SUBSCRIBED" /></label>
+          <label>Where on the video
+            <select name="position"><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option>
+              <option value="center">Middle</option><option value="top-left">Top left</option><option value="top-right">Top right</option></select></label>
+          <label title="Just the animation: the clip is only as big as the Subscribe card itself (with its pointer and sparkles) – lay it on any video, of any shape, wherever you want it. The other choices make a whole frame of that shape with the card in the corner chosen in “Where on the video”.">Size of the clip
+            <select name="aspect"><option value="fit" selected>Just the animation (fits on any video)</option>
+              <option value="landscape">Whole frame 16:9 (YouTube)</option><option value="portrait">Whole frame 9:16 (Shorts / Reels)</option>
+              <option value="square">Whole frame, square</option></select></label>
+          <label>Length <span class="muted" data-out="seconds">6 s</span><input type="range" name="seconds" min="4" max="12" step="0.5" value="6" /></label>
+          <fieldset class="clipchecks"><legend>Buttons</legend>
+            <label class="check"><input type="checkbox" name="bell" checked /> 🔔 Bell</label>
+            <label class="check"><input type="checkbox" name="like" checked /> 👍 Like</label>
+            <label class="check"><input type="checkbox" name="share" checked /> ↗ Share</label></fieldset>
+          <label>Sound
+            <select name="sound"><option value="sweet">🎵 Sweet (pop, click, chime, bell)</option><option value="soft">Soft</option>
+              <option value="fun">Fun (bubbly pops)</option><option value="none">No sound</option></select></label>
+          <label>Sound volume <span class="muted" data-out="volume">100 %</span><input type="range" name="volume" min="0" max="200" value="100" /></label>
+          <fieldset class="clipsounds wide"><legend>➕ Add more sounds (your own files: a jingle, a voice “please subscribe” …)</legend>
+            <div id="subSounds"></div>
+            <button type="button" class="ghost small" id="subAddSound">➕ Add a sound</button></fieldset>
+          <div class="row wrap wide"><button type="submit" class="primary inline" id="subGo">🔔 Make the animation</button>
+            <span class="muted" id="subMsg" aria-live="polite"></span></div>
+        </form>
+        <div id="subResult" class="clipresult hidden"></div>
+      </section>
+
+      <section class="card clipcard">
+        <h2>📝 Text to video</h2>
+        <p class="muted small-text">Write what the video should say – e.g. that it is made for tutorial / educational purposes, or a notice,
+          an intro or credits – and the studio makes a video of it: a title, then each sentence on an animated background, read by a voice
+          if you like.</p>
+        <form id="textForm" class="clipform">
+          <label class="wide">Purpose (fills in an example – change it as you like)
+            <select name="preset" id="textPreset">
+              <option value="">✍ My own text</option>
+              <option value="tutorial">🎓 Tutorial / educational purpose</option>
+              <option value="own">🛡 Made with our own studio</option>
+              <option value="intro">👋 Channel intro</option>
+              <option value="credits">🎬 Credits</option>
+            </select></label>
+          <label class="wide">Title <input name="title" id="textTitle" maxlength="120" placeholder="e.g. About this video" /></label>
+          <label class="wide">Text (one sentence after the other) <textarea name="text" id="textBody" rows="5" maxlength="3000"
+            placeholder="This video is made for tutorial and educational purposes."></textarea></label>
+          <label>Look
+            <select name="theme"><option value="tutorial">Blue – tutorial</option><option value="notice">Purple – notice</option>
+              <option value="warm">Warm</option><option value="night">Night</option></select></label>
+          <label>Video shape
+            <select name="aspect"><option value="landscape">16:9 (YouTube)</option><option value="portrait">9:16 (Shorts / Reels)</option>
+              <option value="square">Square</option></select></label>
+          <label>Voice
+            <select name="voice"><option value="none">No voice (soft chime only)</option>
+              <option value="studio">🗣 Studio voice (own, no AI)</option>
+              <option value="indicparler">🤗 Hugging Face voice (Indic Parler – natural, on this PC, free, AI)</option>
+              <option value="myvoice">🎙 My voices (your samples, no AI)</option>
+              <option value="edge">Microsoft Edge voice (natural, AI – not for monetised videos)</option>
+              <option value="azure">Microsoft Azure voice (natural, AI – free key)</option></select></label>
+          <label>Language <select name="language"><option value="bn-IN">Bengali</option><option value="hi-IN">Hindi</option>
+            <option value="en-IN">English</option></select></label>
+          <label>Voice type <select name="voiceType"><option value="female">Woman</option><option value="male">Man</option></select></label>
+          <div class="row wrap wide"><button type="submit" class="primary inline" id="textGo">📝 Make the video</button>
+            <span class="muted" id="textMsg" aria-live="polite"></span></div>
+          <p class="muted small-text wide">Note: a sentence like “made for educational purposes” in a video does not by itself stop a copyright
+            claim – what protects you is that the pictures, voices and music are your own (which is what the studio makes).</p>
+        </form>
+        <div id="textResult" class="clipresult hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== 🎞 EDITING STUDIO -->
+  <!-- ===================================================== MY VOICES -->
+  <main id="tab-transcript" class="clipspage hidden">
+    <section class="card">
+      <h2>📝 Video → script</h2>
+      <p class="muted">Upload a video (for example an animated story as MP4). What is <b>said</b> in it is written down as text – who speaks
+        which line, scene by scene, <b>no scene longer than 30 seconds</b>. Then change the speakers, the words and the places, save
+        everything as a <b>.txt</b> file, or send it to <b>Make a video</b> and create your own animation from it.</p>
+      <div class="grid">
+        <label class="span2">Video file (MP4, MOV, MKV, AVI, WEBM … up to 1 GB)
+          <input type="file" id="tsFile" accept="video/*,.mp4,.mov,.mkv,.avi,.webm,.m4v,.3gp,.wmv,.flv,.mpg" /></label>
+        <label title="The language people speak in the video. Choosing it gives better text than Auto.">Language spoken in the video
+          <select id="tsLang"><option value="bn">Bengali</option><option value="hi">Hindi</option><option value="en">English</option><option value="auto">Find it automatically</option></select></label>
+      </div>
+      <div class="row wrap" style="margin-top:10px">
+        <button type="button" class="primary inline" id="tsGo">📝 Write down what is said</button>
+        <button type="button" class="ghost small danger hidden" id="tsCancel">✕ Cancel</button>
+        <span id="tsMsg" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="dl-track hidden" id="tsTrack"><div id="tsFill" class="dl-fill"></div></div>
+      <p class="muted small-text">How it works, honestly: the words are found by the speech-to-text program this website already uses for
+        “Copy a video” (Whisper – it runs on this PC, free, nothing is sent anywhere; it is a speech-recognition model). It takes about
+        two to three times the length of the video, and it makes mistakes – more when music plays under the voices – so read the text and
+        correct it. Who speaks is worked out from how high each voice is and how it sounds: people with similar voices can come out as
+        one speaker, so check the speakers too. Only use videos you may use; the story of somebody else's video is still theirs.</p>
+    </section>
+    <section class="card hidden" id="tsResult">
+      <div class="row between wrap">
+        <h3 id="tsTitle">Script</h3>
+        <span class="row wrap">
+          <button type="button" class="ghost" id="tsExport" title="One text file with every scene and every line">⬇ Export all as .txt</button>
+          <button type="button" class="primary inline" id="tsSend" title="Puts these scenes on the scene cards of “Make a video” – there you choose the look and create the animation">🎬 Make my own animation from this</button>
+        </span>
+      </div>
+      <p id="tsInfo" class="muted small-text"></p>
+      <ul id="tsNotes" class="an-notes"></ul>
+      <h4>Speakers <span class="muted small-text">– give each voice a name and say what kind of character it is; “Narrator” tells the story</span></h4>
+      <div id="tsSpeakers" class="tsspeakers"></div>
+      <button type="button" class="ghost small" id="tsAddSpeaker">＋ Add a speaker</button>
+      <h4 style="margin-top:16px">Scenes</h4>
+      <div id="tsScenes"></div>
+    </section>
+  </main>
+  <!-- ===================================================== 🎞 REFERENCE FRAMES (a guide only) -->
+  <main id="tab-refframes" class="clipspage hidden">
+    <section class="card">
+      <h2>🎞 Reference frames</h2>
+      <p class="muted">Upload a video you want to <b>learn from</b> – for example a story cartoon you downloaded to look at. The website cuts it
+        into its shots and shows one frame of each. Give a frame to a scene card and the studio <b>draws its own scene</b> in that frame's
+        time of day, light, colours and layout.</p>
+      <p class="muted small-text">🛡 A guide only: nothing of this video goes into your videos. Its frames are never shown or redrawn and its
+        sound is never used – the people, places and voices in your video are always the studio's own. The cuts are found by comparing
+        pictures (no AI).</p>
+      <div class="grid">
+        <label class="span2">Video file (MP4, MOV, MKV, AVI, WEBM … up to 2 GB)
+          <input type="file" id="rfFile" accept="video/*,.mp4,.mov,.mkv,.avi,.webm,.m4v,.3gp,.wmv,.flv,.mpg" /></label>
+        <label>Or a video you uploaded before
+          <select id="rfPick"><option value="">— none yet —</option></select></label>
+      </div>
+      <div class="row wrap" style="margin-top:10px">
+        <button type="button" class="primary inline" id="rfGo">🎞 Find the shots</button>
+        <button type="button" class="ghost small danger hidden" id="rfDelete" title="Removes this video and its frames from the website. Scene cards that already use one of its frames keep that reference.">🗑 Remove this video</button>
+        <span id="rfMsg" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="dl-track hidden" id="rfTrack"><div id="rfFill" class="dl-fill"></div></div>
+    </section>
+    <section class="card hidden" id="rfResult">
+      <div class="row between wrap">
+        <h3 id="rfTitle">Shots</h3>
+        <span class="row wrap">
+          <button type="button" class="ghost" id="rfAll" title="Adds one new scene card for every shot shown here, as long as the shot, with the shot's frame as its reference. You then write the lines and choose the people.">➕ A scene card for every shot</button>
+        </span>
+      </div>
+      <p id="rfInfo" class="muted small-text"></p>
+      <div id="rfShots" class="rfshots"></div>
+    </section>
+  </main>
+  <main id="tab-voices" class="voicespage hidden">
+    <section class="card">
+      <div class="stephead"><span class="num">🎙</span><div><h2>My voices</h2>
+        <p class="muted">Add real voice samples – a man, a woman, a child or <b>your own voice</b> (5–60 seconds of normal talking).
+          Each sample is measured on this PC with plain signal maths – pitch, speed and tone colour – <b>no AI</b>. Then choose
+          <b>🎙 My voices</b> as the voice engine in 🎬 Make a video: every character speaks with the nearest sample, moved to a man,
+          woman, child or old voice. Lines you record yourself (⏺ on a line) stay your real voice and are fitted to each character.</p></div></div>
+      <form id="voiceForm" class="voiceform" autocomplete="off">
+        <label>Name <input name="name" maxlength="40" placeholder="e.g. My voice, Papa, Didi" required /></label>
+        <label>This voice is
+          <select name="kind">
+            <option value="">Find out from the sample</option>
+            <option value="male">Man</option><option value="female">Woman</option>
+            <option value="boy">Boy</option><option value="girl">Girl</option>
+            <option value="oldman">Old man</option><option value="oldwoman">Old woman</option>
+          </select></label>
+        <label class="vfile">Sample (WAV, MP3, M4A …)
+          <input type="file" name="audio" id="voiceFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.opus,.webm" /></label>
+        <div class="vrec">
+          <button type="button" class="ghost" id="voiceRec">⏺ Record with the microphone</button>
+          <span class="muted small-text" id="voiceRecState"></span>
+        </div>
+        <button type="submit" class="primary inline" id="voiceAdd">➕ Add this voice</button>
+        <p class="muted small-text vtip">Tip: read a few normal sentences in the language of your stories, in a quiet room, 20–30 cm from the
+          microphone. One sample per kind of voice is enough – a man's sample also gives the boy and old-man voices.</p>
+        <p id="voiceMsg" class="small-text" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Your samples</h2>
+      <div id="voiceList" class="voicelist"><p class="muted">No samples yet.</p></div>
+    </section>
+  </main>
+
+  <main id="tab-editor" class="edpage hidden">
+    <div class="edbar">
+      <div class="edbar-l">
+        <select id="edProject" aria-label="Editing project"><option value="">— choose a project —</option></select>
+        <button type="button" class="edb" data-ed="new" title="A new empty project">＋ New</button>
+        <button type="button" class="edb" data-ed="rename" title="Rename the project">✎</button>
+        <button type="button" class="edb" data-ed="delete-project" title="Delete this project (your original videos stay)">🗑</button>
+        <span class="edsep"></span>
+        <button type="button" class="edb" data-ed="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button type="button" class="edb" data-ed="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+        <span id="edSaved" class="edsaved" aria-live="polite"></span>
+      </div>
+      <div class="edbar-r">
+        <div class="edmode" role="group" aria-label="Interface level">
+          <button type="button" class="edb on" data-ed="mode-easy" title="Simple names, sliders and one-click looks">🌱 Easy</button>
+          <button type="button" class="edb" data-ed="mode-adv" title="Every professional parameter: numbers, curves, colour wheels, keyframes, blend modes">🎛 Advanced</button>
+        </div>
+        <button type="button" class="edb" data-ed="history" title="Version history (saved automatically)">🕘 Versions</button>
+        <button type="button" class="edb" data-ed="backup" title="The whole project with every file it uses in one .zip (to keep, or to move to another PC)">📦 Backup</button>
+        <button type="button" class="edb" data-ed="help" title="How DaVinci Resolve does the same things">📘 Help</button>
+        <button type="button" class="edb edgo" data-ed="export" title="Render the finished video">⬇ Export</button>
+      </div>
+    </div>
+    <div id="edEmpty" class="edempty">
+      <h2>🎞 Professional Video Editing Studio</h2>
+      <p>Open one of your generated videos (its background, characters, voices, music and sound effects arrive on their own tracks), or start
+        an empty project and drop in your own videos, pictures and sounds. Nothing you do changes the original files – every edit is saved
+        in the project, and Export makes a new video.</p>
+      <div class="row wrap"><button type="button" class="primary inline" data-ed="new">＋ New empty project</button>
+        <button type="button" class="edb" data-ed="restore" title="Open a 📦 project backup (.zip) as a new project">⬆ Restore a backup</button></div>
+      <h3 class="edh">Open a generated video</h3>
+      <div id="edJobsStart" class="edjobs"></div>
+      <h3 class="edh">Recent projects</h3>
+      <div id="edProjects" class="edjobs"></div>
+    </div>
+    <div id="edWork" class="edwork hidden">
+      <aside class="edlib" aria-label="Media and tools">
+        <div class="edtabs" role="tablist">
+          <button type="button" class="on" data-edlib="media" title="Your files (videos, pictures, sounds)">📁 Media</button>
+          <button type="button" data-edlib="videos" title="Videos made by this website">🎬 Videos</button>
+          <button type="button" data-edlib="chars" title="Add a character (drawn by the 2D renderer)">🧍 Characters</button>
+          <button type="button" data-edlib="library" title="Pictures from the asset library">📚 Library</button>
+          <button type="button" data-edlib="fx" title="Effects">✨ Effects</button>
+          <button type="button" data-edlib="text" title="Text, titles and subtitles">🔤 Text</button>
+          <button type="button" data-edlib="trans" title="Transitions">🔀 Transitions</button>
+          <button type="button" data-edlib="looks" title="One-click colour looks">🎨 Looks</button>
+        </div>
+        <div id="edLib" class="edlibbody"></div>
+      </aside>
+      <section class="edmon" aria-label="Preview monitor">
+        <div id="edScreen" class="edscreen">
+          <img id="edStill" alt="Preview of the timeline" />
+          <img id="edOrig" class="edorig hidden" alt="Original picture" />
+          <div id="edSplitLine" class="edsplitline hidden"></div>
+          <video id="edVideo" class="hidden" playsinline></video>
+          <div id="edBox" class="edbox hidden"></div>
+          <div id="edBusy" class="edbusy hidden">…</div>
+        </div>
+        <div class="edmonbar">
+          <button type="button" class="edb" data-ed="start" title="To the start (Home)">⏮</button>
+          <button type="button" class="edb" data-ed="prev" title="One frame back (←)">◀︎</button>
+          <button type="button" class="edb edplay" data-ed="play" title="Play (Space): makes a quick preview video of the edit, then plays it">▶ Play</button>
+          <button type="button" class="edb" data-ed="next" title="One frame on (→)">▶︎</button>
+          <button type="button" class="edb" data-ed="end" title="To the end (End)">⏭</button>
+          <span id="edTime" class="edtime">00:00.00 / 00:00.00</span>
+          <span class="edsep"></span>
+          <div class="edmode" role="group" aria-label="Compare">
+            <button type="button" class="edb on" data-ed="view-edited" title="The edited picture">After</button>
+            <button type="button" class="edb" data-ed="view-original" title="The original footage, without colour, effects, text or camera moves">Before</button>
+            <button type="button" class="edb" data-ed="view-split" title="Before | after side by side">Split</button>
+          </div>
+          <input id="edSplit" type="range" min="5" max="95" value="50" class="hidden" aria-label="Split position" />
+          <select id="edQuality" aria-label="Preview sharpness" title="Preview sharpness">
+            <option value="640">Fast preview</option><option value="1280">Sharp preview</option></select>
+          <button type="button" class="edb" data-ed="fullscreen" title="Full screen">⛶</button>
+        </div>
+        <div class="edassist">
+          <input id="edAsk" type="text" placeholder="🤖 Tell the assistant: “make this scene more cinematic”, “add fog behind the character”, “reduce background music”…" aria-label="Editing assistant" />
+          <button type="button" class="edb edgo" data-ed="ask">Do it</button>
+        </div>
+        <div id="edAssistOut" class="edassistout hidden" aria-live="polite"></div>
+      </section>
+      <aside class="edinsp" aria-label="Inspector">
+        <div class="edtabs" id="edInspTabs" role="tablist"></div>
+        <div id="edInsp" class="edinspbody"></div>
+      </aside>
+      <section class="edtl" aria-label="Timeline">
+        <div class="edtlbar">
+          <button type="button" class="edb" data-ed="split" title="Cut the selected clip(s) at the playhead (S)">✂ Split</button>
+          <button type="button" class="edb" data-ed="delete" title="Delete (Del)">🗑 Delete</button>
+          <button type="button" class="edb" data-ed="ripple" title="Delete and close the gap (Shift+Del)">⇤ Ripple delete</button>
+          <button type="button" class="edb" data-ed="duplicate" title="Duplicate (Ctrl+D)">⧉ Duplicate</button>
+          <button type="button" class="edb" data-ed="copy" title="Copy (Ctrl+C)">⎘ Copy</button>
+          <button type="button" class="edb" data-ed="paste" title="Paste at the playhead (Ctrl+V)">📋 Paste</button>
+          <button type="button" class="edb" data-ed="group" title="Group / ungroup the selected clips (G)">🔗 Group</button>
+          <button type="button" class="edb" data-ed="freeze" title="Freeze the picture at the playhead for 2 seconds">❄ Freeze frame</button>
+          <button type="button" class="edb" data-ed="marker" title="Scene marker at the playhead (M)">📍 Marker</button>
+          <span class="edsep"></span>
+          <button type="button" class="edb on" data-ed="snap" title="Snap clips to the playhead, markers and other clips">🧲 Snap</button>
+          <button type="button" class="edb" data-ed="zoom-out" title="Zoom out">－</button>
+          <button type="button" class="edb" data-ed="zoom-fit" title="Fit the whole timeline">⇔</button>
+          <button type="button" class="edb" data-ed="zoom-in" title="Zoom in">＋</button>
+          <span class="edsep"></span>
+          <button type="button" class="edb" data-ed="add-vtrack" title="Add a video track">＋ Video track</button>
+          <button type="button" class="edb" data-ed="add-atrack" title="Add an audio track">＋ Audio track</button>
+          <button type="button" class="edb" data-ed="record" title="Record your voice at the playhead">⏺ Record</button>
+        </div>
+        <div id="edNodes" class="ednodes hidden" aria-label="Node compositor"></div>
+        <div id="edTimeline" class="edtimeline" tabindex="0"></div>
+      </section>
+    </div>
+    <input id="edFile" type="file" multiple accept="video/*,image/*,audio/*,.svg" class="hidden" />
+    <input id="edRestore" type="file" accept=".zip" class="hidden" />
+    <input id="edRelink" type="file" accept="video/*,image/*,audio/*" class="hidden" />
+    <div id="edModal" class="edmodal hidden" role="dialog" aria-modal="true"><div class="edmodalbox"><div id="edModalBody"></div></div></div>
+  </main>
+
+  <!-- ===================================================== 📘 DAVINCI RESOLVE GUIDE -->
+  <main id="tab-guide" class="guidepage hidden">
+    <div class="card">
+      <h2>📘 Learn DaVinci Resolve</h2>
+      <p id="guideVersion" class="muted"></p>
+      <div class="row wrap guidebar">
+        <input id="guideSearch" type="search" placeholder="Search every page: fog, subtitles, lift gamma gain, ducking, 4K…" aria-label="Search the guide" />
+        <label>Level <select id="guideLevel">
+          <option value="1">🌱 Beginner – simple, recommended settings</option>
+          <option value="2">🌿 Intermediate – manual controls</option>
+          <option value="3">🌳 Professional – everything</option></select></label>
+        <label class="check"><input type="checkbox" id="guideFree" /> Only what the free edition can do</label>
+      </div>
+      <div class="filters" id="guidePages" role="group" aria-label="Resolve page"></div>
+      <div id="guideList" class="guidelist" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <main id="tab-resolve" class="rvpage hidden">
+    <div class="card rvhead">
+      <div class="row between wrap">
+        <div><h2>🎬 Make a video look and sound better</h2>
+          <p class="muted">The things DaVinci Resolve is famous for – colour, sharpness, noise removal, clear voices, loudness, cutting,
+            Shorts / 4K export – as simple buttons. You always get a <b>new copy</b>; the original stays as it is.</p></div>
+        <div id="rvResolveState" class="rvstate"></div>
+      </div>
+    </div>
+
+    <!-- 1. choose the video -->
+    <section class="card">
+      <div class="stephead"><span class="num">1</span><div><h2>Choose a video</h2>
+        <p class="muted">Upload any video (phone, camera, a video you made here) – or pick one this website made.</p></div></div>
+      <label class="rvdrop" id="rvDrop">
+        <span class="st-icon">⬆</span><b>Upload a video</b>
+        <span class="muted small-text">MP4, MOV, MKV, AVI, WEBM… up to 1 GB. Drag it here or click.</span>
+        <input type="file" id="rvFile" accept="video/*,.mp4,.mov,.mkv,.avi,.webm,.m4v,.3gp,.wmv,.flv,.mpg,.mts" />
+      </label>
+      <div id="rvUpload" class="analysis hidden" aria-live="polite">
+        <div class="an-head"><span id="rvUpIcon">⬆</span> <b id="rvUpMsg">Uploading…</b>
+          <button type="button" id="rvUpCancel" class="ghost small danger imcancel">✕ Cancel</button></div>
+        <div class="dl-track"><div id="rvUpFill" class="dl-fill"></div></div>
+      </div>
+      <div id="rvList" class="rvlist"></div>
+    </section>
+
+    <!-- 2. improve it -->
+    <section class="card hidden" id="rvEditor">
+      <div class="stephead"><span class="num">2</span><div><h2 id="rvTitle">Improve</h2>
+        <p class="muted">Press one ready-made look – or open the pages below and change anything. Then press <b>Make the better copy</b>.</p></div></div>
+      <div class="rvcompare">
+        <figure><figcaption>Original</figcaption><video id="rvOriginal" controls preload="metadata"></video></figure>
+        <figure><figcaption id="rvResultCap">Better copy</figcaption><video id="rvResult" controls preload="metadata"></video>
+          <p class="muted small-text" id="rvResultEmpty">The better copy appears here.</p></figure>
+      </div>
+
+      <h3 class="subhead">✨ One-click looks</h3>
+      <div class="rvpresets" id="rvPresets"></div>
+
+      <form id="rvForm" autocomplete="off" class="rvpages">
+        <details open><summary>✂ <b>Edit</b> <span class="muted">– cut, speed, fades (Resolve's Cut / Edit page)</span></summary>
+          <div class="rvgrid">
+            <label>Cut off at the start (seconds) <input type="number" name="trimStart" min="0" step="0.5" value="0" /></label>
+            <label>Cut off at the end (seconds) <input type="number" name="trimEnd" min="0" step="0.5" value="0" /></label>
+            <label>Speed <span class="muted" data-show="speed"></span><input type="range" name="speed" min="0.5" max="2" step="0.05" value="1" /></label>
+            <label>Fade in from black (s) <input type="number" name="fadeIn" min="0" max="10" step="0.5" value="0" /></label>
+            <label>Fade out to black (s) <input type="number" name="fadeOut" min="0" max="10" step="0.5" value="0" /></label>
+            <label class="check" id="rvSubsBox"><input type="checkbox" name="burnSubtitles" /> Show the subtitles in the picture</label>
+          </div>
+        </details>
+        <details><summary>🎨 <b>Color</b> <span class="muted">– light, colour, mood (Resolve's Color page)</span></summary>
+          <div class="rvgrid">
+            <label>Brightness <span class="muted" data-show="brightness"></span><input type="range" name="brightness" min="-0.3" max="0.3" step="0.01" value="0" /></label>
+            <label>Contrast <span class="muted" data-show="contrast"></span><input type="range" name="contrast" min="0.6" max="1.6" step="0.01" value="1" /></label>
+            <label>Colour strength <span class="muted" data-show="saturation"></span><input type="range" name="saturation" min="0" max="2" step="0.01" value="1" /></label>
+            <label>Shadows lighter ↔ darker (gamma) <span class="muted" data-show="gamma"></span><input type="range" name="gamma" min="0.6" max="1.6" step="0.01" value="1" /></label>
+            <label>Cooler ↔ warmer <span class="muted" data-show="warmth"></span><input type="range" name="warmth" min="-100" max="100" step="5" value="0" /></label>
+            <label>Film look (LUT .cube) <select name="lut" id="rvLut"><option value="">— none —</option></select></label>
+          </div>
+        </details>
+        <details><summary>✨ <b>Effects</b> <span class="muted">– sharpness, noise, shake (Resolve's Fusion / effects)</span></summary>
+          <div class="rvgrid">
+            <label>Sharpen <span class="muted" data-show="sharpen"></span><input type="range" name="sharpen" min="0" max="2" step="0.05" value="0" /></label>
+            <label>Remove picture noise (grain, dark scenes) <span class="muted" data-show="denoise"></span><input type="range" name="denoise" min="0" max="10" step="1" value="0" /></label>
+            <label>Film grain <span class="muted" data-show="grain"></span><input type="range" name="grain" min="0" max="10" step="1" value="0" /></label>
+            <label class="check"><input type="checkbox" name="stabilize" /> Steady a shaky video</label>
+            <label class="check"><input type="checkbox" name="vignette" /> Darker corners (vignette)</label>
+          </div>
+        </details>
+        <details><summary>🎚 <b>Sound</b> <span class="muted">– clear voices, noise, loudness (Resolve's Fairlight page)</span></summary>
+          <p class="muted small-text">One click sets the sound controls below – change anything after.</p>
+          <div class="rvpresets small" data-audio-presets></div>
+          <input type="hidden" name="audioPreset" />
+          <div class="rvgrid" id="rvSound">
+            <label class="check"><input type="checkbox" name="voiceClarity" /> Clearer voices</label>
+            <label class="check"><input type="checkbox" name="audioDenoise" /> Remove background noise (hum, hiss, fan)</label>
+            <label class="check"><input type="checkbox" name="rumble" /> Cut rumble and wind (low hum)</label>
+            <label class="check"><input type="checkbox" name="deEss" /> Softer sharp “s” sounds (de-esser)</label>
+            <label>Even out loud and quiet (compressor)
+              <select name="compressor"><option value="none">Off</option><option value="light">Gentle</option><option value="strong">Strong (narration)</option></select></label>
+            <label class="check"><input type="checkbox" name="limiter" /> Stop crackling peaks (limiter)</label>
+            <label>Loudness
+              <select name="loudness">
+                <option value="youtube" selected>YouTube / Facebook / Instagram</option>
+                <option value="podcast">Phone / podcast</option>
+                <option value="broadcast">TV</option>
+                <option value="off">Leave as it is</option>
+              </select></label>
+            <label class="rvstems">Voices <span class="muted" data-show="voiceGain"></span><input type="range" name="voiceGain" min="-12" max="12" step="1" value="0" /></label>
+            <label class="rvstems">Music <span class="muted" data-show="musicGain"></span><input type="range" name="musicGain" min="-30" max="10" step="1" value="0" /></label>
+            <label>Bass <span class="muted" data-show="bass"></span><input type="range" name="bass" min="-10" max="10" step="1" value="0" /></label>
+            <label>Treble <span class="muted" data-show="treble"></span><input type="range" name="treble" min="-10" max="10" step="1" value="0" /></label>
+            <label>Echo <select name="echo"><option value="none">None</option><option value="room">Small room</option><option value="hall">Big hall</option></select></label>
+          </div>
+          <p class="muted small-text" id="rvNoAudio"></p>
+        </details>
+        <details><summary>📤 <b>Export</b> <span class="muted">– size, Shorts, quality (Resolve's Deliver page)</span></summary>
+          <div class="rvgrid">
+            <label class="wide">Deliver profile <select name="profile" data-profiles><option value="">— choose where it is going (sets the controls below) —</option></select></label>
+            <label>Size / shape
+              <select name="size">
+                <option value="same">Same as the video</option><option value="720p">HD 720p</option><option value="1080p">Full HD 1080p</option>
+                <option value="1440p">1440p (2K)</option>
+                <option value="4k">4K 2160p (only when the video is that big)</option>
+                <option value="shorts">Shorts / Reels 9:16 – whole picture</option>
+                <option value="shorts-fill">Shorts / Reels 9:16 – fill the screen</option>
+                <option value="square">Square 1:1 – whole picture</option>
+                <option value="square-fill">Square 1:1 – fill</option>
+              </select></label>
+            <label>Smoothness (frames per second)
+              <select name="fps"><option value="0">Same</option><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+            <label>Quality
+              <select name="quality"><option value="best" selected>Best</option><option value="good">Good (faster)</option><option value="small">Small file (for WhatsApp)</option></select></label>
+            <label>File type
+              <select name="codec"><option value="h264">MP4 H.264 – plays everywhere</option><option value="h265">MP4 H.265 – half the size</option>
+                <option value="prores">MOV ProRes 422 HQ – editing master</option><option value="dnxhr">MOV DNxHR HQ – editing master</option></select></label>
+            <label>Name of this copy (optional) <input name="note" maxlength="60" placeholder="e.g. for YouTube" /></label>
+          </div>
+          <p class="muted small-text">Sizes never enlarge a video (that adds no detail, only file size): a 720p video stays 720p for “1080p” or “4K”.</p>
+        </details>
+      </form>
+
+      <div id="rvProgress" class="analysis hidden" aria-live="polite">
+        <div class="an-head"><span id="rvIcon">⏳</span> <b id="rvMsg">Working…</b>
+          <button type="button" id="rvCancel" class="ghost small danger imcancel">✕ Cancel</button></div>
+        <div class="dl-track"><div id="rvFill" class="dl-fill"></div></div>
+      </div>
+      <div class="row between wrap">
+        <button type="button" class="ghost" id="rvReset">↺ Back to the original settings</button>
+        <div class="row wrap">
+          <button type="button" class="ghost hidden" id="rvRealResolve" title="The full DaVinci Resolve program: every voice and the music on their own tracks">🎬 Edit in the real DaVinci Resolve</button>
+          <button type="button" class="primary inline" id="rvGo">✨ Make the better copy</button>
+        </div>
+      </div>
+      <h3 class="subhead">Better copies of this video</h3>
+      <div id="rvVersions" class="enhversions"><p class="muted">None yet.</p></div>
+    </section>
+  </main>
+
+  <!-- ➕ a type of character that is not in the list (js/app.js: own types; Services/CustomTypes.cs) -->
+  <dialog id="typeDialog" class="typedialog">
+    <form id="typeForm" method="dialog" autocomplete="off">
+      <div class="row between"><h3>➕ Add a new type</h3><button type="button" class="ghost small" id="typeClose">✕</button></div>
+      <p class="muted small-text">For an animal, a bird or a kind of person that is not in the “Type” list. The studio cannot invent a new body
+        shape: your type is drawn with the body of the listed type that is <b>nearest</b> to it, in the size and the colours you give here.
+        After saving it is in the “Type” list, and its words are understood in a character's description and in your stories.</p>
+      <div class="grid2">
+        <label>Name of the new type <input name="label" maxlength="40" required placeholder="e.g. Tailorbird, Frog, White calf" /></label>
+        <label>Drawn like (the nearest listed type) <select name="like" id="typeLike"></select></label>
+        <label class="span2">Words that mean it – in any language, divided by commas
+          <input name="words" maxlength="400" placeholder="e.g. tailorbird, tailor bird, টুনটুনি, टुनटुनी" /></label>
+        <label>Size <span class="muted" id="typeSizeVal">1</span><input type="range" name="size" min="0.6" max="1.5" step="0.05" value="1" /></label>
+        <span class="row"><label>Main colour <input type="color" name="top" value="#6f8f3a" /></label>
+          <label>Second colour <input type="color" name="accent" value="#e6d36a" /></label></span>
+      </div>
+      <p id="typeMsg" class="small-text" aria-live="polite"></p>
+      <div class="row between">
+        <span></span>
+        <button type="button" class="primary inline" id="typeSave">💾 Save the type</button>
+      </div>
+      <h4 class="subhead">Your types</h4>
+      <div id="typeList" class="typelist"><p class="muted small-text">None yet.</p></div>
+    </form>
+  </dialog>
+
+  <!-- character editor -->
+  <dialog id="charDialog" class="chardialog">
+    <form id="charForm" method="dialog" autocomplete="off">
+      <div class="row between"><h3 id="charTitle">New character</h3><button type="button" class="ghost small" data-close>✕</button></div>
+      <div class="editor">
+        <div class="previewcol">
+          <div class="bigpreview" id="charPreview"><span class="avatar">🙂</span></div>
+          <button type="button" class="ghost" id="charDraw">🖼 Draw picture</button>
+          <p class="muted small-text">Takes about 5–10 seconds, drawn in the cartoon type chosen in the Story studio.</p>
+          <fieldset class="human photobox">
+            <legend>📷 Make it from a photo (optional)</legend>
+            <p class="muted small-text">Any photo: just a face, half body or the whole body. The website finds out what the
+              photo shows and takes the face, skin, hair, beard, clothes, body build and age from it. Write a note below to change anything –
+              the note always wins.</p>
+            <div id="photoCurrent" class="row hidden"><img id="photoThumb" alt="Face photo" />
+              <img id="bodyThumb" class="bodythumb hidden" alt="Whole body from the photo" />
+              <button type="button" id="photoRemove" class="ghost small danger">Remove (cartoon face)</button></div>
+            <label id="bodyChoice" class="bodychoice hidden"><input type="checkbox" id="useBody" />
+              <span>🧍 <b>Use the whole body from the photo</b> – the real person with their own clothes, in every cartoon
+                type: the photo itself is animated (2D story and the 3D cartoon types), and in "Realistic people" it is
+                painted onto the 3D human. Off = only the face.</span></label>
+            <label class="filebtn">Upload a photo <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp,image/bmp" /></label>
+            <div id="photoAnalysis" class="analysis hidden" aria-live="polite">
+              <div class="an-head"><span id="anIcon" aria-hidden="true">⏳</span> <b id="anTitle">Looking at the photo…</b>
+                <button type="button" id="anCancel" class="ghost small danger imcancel hidden" title="Stop looking at this photo">✕ Cancel</button></div>
+              <p id="anMsg" class="muted small-text"></p>
+              <div id="anFound" class="an-found"></div>
+              <ul id="anNotes" class="an-notes"></ul>
+              <button type="button" id="photoManual" class="ghost small hidden">✋ Adjust the face by hand</button>
+            </div>
+            <div id="cropBox" class="hidden">
+              <canvas id="cropCanvas" width="252" height="300"></canvas>
+              <label>Zoom <input type="range" id="cropZoom" min="0.3" max="4" step="0.01" value="1" /></label>
+              <p class="muted small-text">Drag the photo so the face fills the oval and the <b>mouth is on the dotted line</b> (the part below it moves when the character talks).</p>
+              <div class="row wrap">
+                <button type="button" id="photoUse" class="ghost small">✓ Use this face</button>
+                <button type="button" id="photoColors" class="ghost small">🎨 Take colours from photo</button>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="human modelbox">
+            <legend>🧊 Your own 3D model (optional)</legend>
+            <p class="muted small-text">A <b>.glb</b>, <b>.gltf</b> or <b>.fbx</b> (e.g. made in Blender, rigged in Mixamo:
+              Download → FBX Binary, "With Skin"). Used instead of the drawn body in the 3D cartoon types. It moves, walks,
+              jumps, squashes and stretches as a whole; an animation inside the file (Mixamo idle, walk …) plays in a loop;
+              shape keys named like <i>jawOpen / mouthOpen</i> and <i>eyeBlink</i> follow the voice and blink. Max 150 MB.</p>
+            <div id="modelCurrent" class="row hidden"><span id="modelName" class="muted small-text"></span>
+              <button type="button" id="modelRemove" class="ghost small danger">Remove (drawn body)</button></div>
+            <label class="filebtn">Upload a 3D model <input type="file" id="modelFile" accept=".glb,.gltf,.fbx" /></label>
+            <p id="modelMsg" class="muted small-text" aria-live="polite"></p>
+          </fieldset>
+          <label>Note / describe the character
+            <textarea id="charDesc" name="description" rows="3" placeholder="e.g. old man, white beard, blue kurta and white pajama, glasses, serious face"></textarea>
+          </label>
+          <p id="descUnderstood" class="muted small-text"></p>
+          <div class="row">
+            <button type="button" class="ghost small" id="charFromDesc">✨ Make from description</button>
+            <button type="button" class="ghost small" id="charRandom">🎲 Random look</button>
+            <button type="button" class="ghost small hidden" id="charUndo" title="Put the look back as it was before">↺ Undo</button>
+          </div>
+        </div>
+        <div class="fields">
+          <div class="grid2">
+            <label>Name <input name="name" required maxlength="40" placeholder="e.g. Gopal, রাজা, मोहन" /></label>
+            <label>Type <select name="base" id="charBase" title="What is drawn. Not in the list? Choose “➕ Add a new type…” at the end of the list."></select></label>
+            <label>Voice <select name="voice" id="charVoice"></select></label>
+            <label class="human">Body proportions <select name="proportion" id="charProp"></select></label>
+            <label>Size <input type="range" name="size" min="0.6" max="1.5" step="0.05" value="1" /></label>
+            <label>Voice pitch <span class="muted" id="pitchVal">0</span><input type="range" name="pitch" min="-40" max="40" step="2" value="0" /></label>
+            <label>Speaking speed <span class="muted" id="rateVal">0</span><input type="range" name="rate" min="-30" max="30" step="2" value="0" /></label>
+          </div>
+          <div class="grid5" id="colorRow">
+            <label class="human">Skin <input type="color" name="skin" value="#c98a55" /></label>
+            <label><span id="topLabel">Top / clothes</span> <input type="color" name="top" value="#3a8ee6" /></label>
+            <label class="human">Bottom <input type="color" name="bottom" value="#2b3a55" /></label>
+            <label><span id="accentLabel">Accent</span> <input type="color" name="accent" value="#f2c14e" /></label>
+            <label class="human">Hair <input type="color" name="hairColor" value="#15100d" /></label>
+          </div>
+          <div class="grid2 human">
+            <label>Clothes <select name="outfit" id="charOutfit"></select></label>
+            <label>Hair style <select name="hair" id="charHair"></select></label>
+            <label>Usual face (mood) <select name="mood" id="charMood"></select></label>
+          </div>
+          <fieldset class="human">
+            <legend>Extras</legend>
+            <div id="charExtras" class="extras"></div>
+          </fieldset>
+          <p id="charError" class="error hidden"></p>
+          <div class="row between">
+            <button type="button" class="ghost danger" id="charDelete">Delete</button>
+            <div class="row">
+              <button type="button" class="ghost" data-close>Cancel</button>
+              <button type="submit" class="primary inline">💾 Save character</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- a character's look for this video only -->
+  <dialog id="lookDialog" class="chardialog lookdialog">
+    <form method="dialog" id="lookForm">
+      <div class="row between"><h3 id="lookTitle">Look in this video</h3><button type="button" class="ghost small" data-close>✕</button></div>
+      <p class="muted small-text">Only for this video – the saved character is not changed. Leave a field on “as saved” to keep it.</p>
+      <div class="grid2">
+        <label>Hair style <select id="lkHair"></select></label>
+        <label>Clothes <select id="lkOutfit"></select></label>
+      </div>
+      <div class="grid5">
+        <label><input type="checkbox" id="lkHairColorOn" /> Hair colour <input type="color" id="lkHairColor" /></label>
+        <label><input type="checkbox" id="lkTopOn" /> Top <input type="color" id="lkTop" /></label>
+        <label><input type="checkbox" id="lkBottomOn" /> Bottom <input type="color" id="lkBottom" /></label>
+        <label><input type="checkbox" id="lkAccentOn" /> Accent <input type="color" id="lkAccent" /></label>
+      </div>
+      <label><input type="checkbox" id="lkSizeOn" /> Size / age look <span class="muted" id="lkSizeVal"></span>
+        <input type="range" id="lkSize" min="0.6" max="1.5" step="0.05" value="1" /></label>
+      <fieldset>
+        <legend><label><input type="checkbox" id="lkExtrasOn" /> Change extras for this video</label></legend>
+        <div id="lkExtras" class="extras"></div>
+      </fieldset>
+      <div class="row between">
+        <button type="button" class="ghost" id="lkReset">↺ Use the saved look</button>
+        <span class="row">
+          <button type="button" class="ghost" id="lkCancel" title="Close without changing the look">✕ Cancel</button>
+          <button type="button" class="primary inline" id="lkDone">✓ Use in this video</button></span>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- choose the characters of a scene -->
+  <dialog id="pickDialog" class="chardialog">
+    <form method="dialog">
+      <div class="row between"><h3 id="pickTitle">Characters in this scene</h3><button class="ghost small">✕</button></div>
+      <p class="muted">Click characters to add or remove them. You can set what each one does in the scene afterwards.</p>
+      <div class="filters" id="pickFilters">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="people">People</button>
+        <button type="button" class="chip" data-filter="animals">Animals</button>
+        <button type="button" class="chip" data-filter="birds">Birds</button>
+        <button type="button" class="chip" data-filter="mine">Made by me</button>
+        <input id="pickSearch" type="search" placeholder="Search name…" />
+      </div>
+      <div id="pickGrid" class="chargrid pick"></div>
+      <div class="row between">
+        <button type="button" class="ghost" id="pickNew">➕ Create a new character</button>
+        <span class="row"><button type="button" class="ghost" id="pickCancel" title="Put the scene's characters back as they were">✕ Cancel</button>
+        <button class="primary inline">✓ Done</button></span>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ✨ improve a finished video (ffmpeg) -->
+  <dialog id="enhanceDialog" class="chardialog enhdialog">
+    <form method="dialog" id="enhForm" autocomplete="off">
+      <div class="row between"><h3 id="enhTitle">✨ Improve this video</h3><button type="button" class="ghost small" data-close>✕</button></div>
+      <p class="muted small-text">Makes an improved <b>copy</b> – the original stays as it is. Leave a setting as it is to keep it unchanged.</p>
+      <div class="enhgrid">
+        <fieldset><legend>🎨 Picture</legend>
+          <label>Brightness <span class="muted" data-show="brightness"></span><input type="range" name="brightness" min="-0.3" max="0.3" step="0.01" value="0" /></label>
+          <label>Contrast <span class="muted" data-show="contrast"></span><input type="range" name="contrast" min="0.6" max="1.6" step="0.01" value="1" /></label>
+          <label>Colour (saturation) <span class="muted" data-show="saturation"></span><input type="range" name="saturation" min="0" max="2" step="0.01" value="1" /></label>
+          <label>Mid tones (gamma) <span class="muted" data-show="gamma"></span><input type="range" name="gamma" min="0.6" max="1.6" step="0.01" value="1" /></label>
+          <label>Cooler ↔ warmer <span class="muted" data-show="warmth"></span><input type="range" name="warmth" min="-100" max="100" step="5" value="0" /></label>
+          <label>Look (LUT .cube)
+            <span class="row"><select name="lut" id="enhLut"><option value="">— none —</option></select>
+            <label class="filebtn small">⬆ Add LUT<input type="file" id="enhLutFile" accept=".cube" /></label></span></label>
+          <div id="enhLutStatus" class="enhrun hidden" aria-live="polite"></div>
+          <label>Remove noise <span class="muted" data-show="denoise"></span><input type="range" name="denoise" min="0" max="10" step="1" value="0" /></label>
+          <label>Sharpen <span class="muted" data-show="sharpen"></span><input type="range" name="sharpen" min="0" max="2" step="0.05" value="0" /></label>
+          <label class="check"><input type="checkbox" name="vignette" /> Darker corners (vignette)</label>
+          <label class="check"><input type="checkbox" name="burnSubtitles" /> Burn the subtitles into the picture</label>
+        </fieldset>
+        <fieldset><legend>🔊 Sound</legend>
+          <div class="rvpresets small" data-audio-presets></div>
+          <input type="hidden" name="audioPreset" />
+          <label>Loudness
+            <select name="loudness">
+              <option value="youtube" selected>YouTube / Facebook (−14 LUFS)</option>
+              <option value="podcast">Podcast / mobile (−16 LUFS)</option>
+              <option value="broadcast">TV broadcast (−23 LUFS)</option>
+              <option value="off">Leave as it is</option>
+            </select></label>
+          <label class="check"><input type="checkbox" name="voiceClarity" /> Clearer voices (less rumble and hiss, more presence)</label>
+          <label>Voices <span class="muted" data-show="voiceGain"></span><input type="range" name="voiceGain" min="-12" max="12" step="1" value="0" /></label>
+          <label>Music <span class="muted" data-show="musicGain"></span><input type="range" name="musicGain" min="-30" max="10" step="1" value="0" /></label>
+          <label>Bass <span class="muted" data-show="bass"></span><input type="range" name="bass" min="-10" max="10" step="1" value="0" /></label>
+          <label>Treble <span class="muted" data-show="treble"></span><input type="range" name="treble" min="-10" max="10" step="1" value="0" /></label>
+          <label class="check"><input type="checkbox" name="audioDenoise" /> Remove background noise</label>
+          <label class="check"><input type="checkbox" name="rumble" /> Cut rumble and wind</label>
+          <label class="check"><input type="checkbox" name="deEss" /> Softer “s” sounds</label>
+          <label>Compressor <select name="compressor"><option value="none">Off</option><option value="light">Gentle</option><option value="strong">Strong</option></select></label>
+          <label class="check"><input type="checkbox" name="limiter" /> Peak limiter</label>
+          <label>Echo
+            <select name="echo"><option value="none">None</option><option value="room">Small room</option><option value="hall">Big hall</option></select></label>
+          <p class="muted small-text" id="enhStemsNote"></p>
+        </fieldset>
+        <fieldset><legend>📦 Output</legend>
+          <label>Deliver profile <select name="profile" data-profiles><option value="">— where is it going? —</option></select></label>
+          <label>Size
+            <select name="size">
+              <option value="same">Same as the video</option><option value="720p">HD 720p</option><option value="1080p">Full HD 1080p</option>
+              <option value="1440p">1440p (2K)</option>
+              <option value="4k">4K 2160p (only when the video is that big)</option>
+              <option value="shorts">Shorts / Reels 9:16 – whole picture, blurred sides</option>
+              <option value="shorts-fill">Shorts / Reels 9:16 – fill the screen (sides cut)</option>
+              <option value="square">Square 1:1 – whole picture, blurred sides</option>
+              <option value="square-fill">Square 1:1 – fill (sides cut)</option>
+            </select></label>
+          <label>Frames per second
+            <select name="fps"><option value="0">Same</option><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+          <label>Speed <span class="muted" data-show="speed"></span><input type="range" name="speed" min="0.5" max="2" step="0.05" value="1" /></label>
+          <label>Fade in (s) <input type="number" name="fadeIn" min="0" max="10" step="0.5" value="0" /></label>
+          <label>Fade out (s) <input type="number" name="fadeOut" min="0" max="10" step="0.5" value="0" /></label>
+          <label>Quality
+            <select name="quality"><option value="best">Best (bigger file, slower)</option><option value="good" selected>Good</option><option value="small">Small file</option></select></label>
+          <label>File type
+            <select name="codec"><option value="h264">MP4 H.264</option><option value="h265">MP4 H.265 (smaller)</option>
+              <option value="prores">MOV ProRes 422 HQ (master)</option><option value="dnxhr">MOV DNxHR HQ (master)</option></select></label>
+          <label>Name of this copy (optional) <input name="note" maxlength="60" placeholder="e.g. warmer for YouTube" /></label>
+        </fieldset>
+      </div>
+      <div id="enhProgress" class="analysis hidden">
+        <div class="an-head"><span id="enhIcon">⏳</span> <b id="enhMsg">Making the improved copy…</b>
+          <button type="button" id="enhCancel" class="ghost small danger imcancel">✕ Cancel</button></div>
+        <div class="dl-track"><div id="enhFill" class="dl-fill"></div></div>
+      </div>
+      <div class="row between wrap">
+        <button type="button" class="ghost" id="enhReset">↺ Reset all</button>
+        <button type="button" class="primary inline" id="enhGo">✨ Make the improved copy</button>
+      </div>
+      <h4 class="subhead">Improved copies</h4>
+      <div id="enhVersions" class="enhversions"><p class="muted">None yet.</p></div>
+    </form>
+  </dialog>
+
+  <!-- 🎬 DaVinci Resolve – top bar: system check + install -->
+  <dialog id="rsSetupDialog" class="chardialog">
+    <form method="dialog" autocomplete="off">
+      <div class="row between"><h3>🎬 DaVinci Resolve on this PC</h3><button type="button" class="ghost small" data-close>✕</button></div>
+      <div id="rsSetupState" class="analysis"></div>
+      <h4 class="subhead">System check</h4>
+      <ul id="rsChecks" class="rschecks"></ul>
+      <div id="rsSetupSteps"></div>
+      <div id="rsSetupProgress" class="analysis hidden" aria-live="polite">
+        <div class="an-head"><span id="rsSetupIcon">⏳</span> <b id="rsSetupMsg">Working…</b>
+          <button type="button" id="rsSetupCancel" class="ghost small danger imcancel hidden">✕ Cancel</button></div>
+        <div class="dl-track"><div id="rsSetupFill" class="dl-fill"></div></div>
+      </div>
+      <p class="muted small-text">To send a video you made to Resolve: its <b>🎬 DaVinci Resolve</b> button in the video list (or in the 🎬 DaVinci Resolve tab).</p>
+    </form>
+  </dialog>
+
+  <!-- 🎬 DaVinci Resolve -->
+  <dialog id="resolveDialog" class="chardialog">
+    <form method="dialog" autocomplete="off">
+      <div class="row between"><h3 id="rsTitle">🎬 Edit in DaVinci Resolve</h3><button type="button" class="ghost small" data-close>✕</button></div>
+      <div id="rsInstall" class="analysis"></div>
+      <div class="rsopen">
+        <label>Colour preset to put on every clip
+          <select id="rsPreset"><option value="">— none (grade it yourself on the Color page) —</option></select></label>
+        <p class="muted small-text" id="rsPresetWhy"></p>
+        <button type="button" class="primary" id="rsOpenProject">🎬 OPEN PROJECT IN DAVINCI RESOLVE</button>
+        <ol id="rsOpenSteps" class="rssteps" aria-live="polite"></ol>
+      </div>
+      <details class="rscaps"><summary>What this website can do with your DaVinci Resolve</summary><ul id="rsCaps"></ul></details>
+      <h4 class="subhead">1. The editing package of this video</h4>
+      <p class="muted small-text">The picture, <b>every character's voice on its own track</b>, the music alone and the subtitles, with a timeline
+        that DaVinci Resolve opens (File › Import › Timeline). Then every Resolve page works on it: Edit, Fusion, Color, Fairlight, Deliver.</p>
+      <div id="rsPackage" class="rspackage"></div>
+      <div class="row wrap">
+        <button type="button" class="ghost" id="rsZip" title="Packs the picture, every voice track, the music, the timeline and the subtitles into one zip">📦 Make the package (.zip)</button>
+        <button type="button" class="primary inline" id="rsSend">📤 Send to Resolve</button>
+      </div>
+      <div id="rsZipBox" class="analysis hidden" aria-live="polite">
+        <div class="an-head"><span id="rsZipIcon">📦</span> <b id="rsZipMsg">Packing…</b>
+          <button type="button" id="rsZipCancel" class="ghost small danger imcancel">✕ Cancel</button></div>
+        <div class="dl-track"><div id="rsZipFill" class="dl-fill"></div></div>
+        <div class="row wrap"><a class="primary inline hidden" id="rsZipSave" href="#" download>⬇ Save the zip</a>
+          <span class="muted small-text" id="rsZipHint"></span></div>
+      </div>
+      <p class="muted small-text" id="rsSendMsg"></p>
+      <h4 class="subhead">2. Resolve Studio automation <small class="muted">(only DaVinci Resolve Studio, open on this PC)</small></h4>
+      <p class="muted small-text">In Resolve Studio: Preferences › System › General › <b>External scripting using: Local</b>. The free version does not allow this.</p>
+      <div class="row wrap">
+        <button type="button" class="ghost" id="rsProbe">🔍 Check Resolve Studio</button>
+        <span id="rsProbeMsg" class="muted small-text"></span>
+      </div>
+      <div class="grid2">
+        <label>Look (LUT) for the render <select id="rsLut"><option value="">— none —</option></select></label>
+        <label>Saved grade (.drx file on this PC, optional) <input id="rsDrx" placeholder="C:\Grades\warm.drx" /></label>
+        <label>Resolve render preset (optional) <input id="rsPreset" placeholder="e.g. YouTube - 1080p" /></label>
+      </div>
+      <div class="row wrap">
+        <button type="button" class="ghost" id="rsOpen">🎬 Open in Resolve Studio</button>
+        <button type="button" class="primary inline" id="rsRender">⚙ Render in Resolve Studio → new copy</button>
+      </div>
+      <div id="rsProgress" class="analysis hidden">
+        <div class="an-head"><span id="rsIcon">⏳</span> <b id="rsMsg">Working…</b>
+          <button type="button" id="rsCancel" class="ghost small danger imcancel">✕ Cancel</button></div>
+        <div class="dl-track"><div id="rsFill" class="dl-fill"></div></div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="logDialog">
+    <form method="dialog">
+      <h3 id="logTitle">Log</h3>
+      <pre id="logText"></pre>
+      <button class="primary">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="imgDialog" class="imgdialog">
+    <form method="dialog">
+      <div class="row between"><h3 id="imgTitle">Scene preview</h3><button class="ghost small">✕</button></div>
+      <img id="imgView" alt="Preview" />
+      <p class="muted">A still picture from the middle of the scene. The real video moves, talks and has sound.</p>
+    </form>
+  </dialog>
+
+  <!-- "… was deleted – ↺ Undo" (15 s) -->
+  <div id="undoToast" class="undotoast hidden" role="status" aria-live="polite">
+    <span id="undoText"></span>
+    <button type="button" class="ghost small" id="undoBtn">↺ Undo</button>
+    <button type="button" class="x" id="undoClose" title="Close">×</button>
+  </div>
+
+  <!-- 🎤 microphone: record -> written down on this PC (Whisper) -> into the story -->
+  <div id="micPanel" class="micpanel hidden" role="dialog" aria-live="polite" aria-label="Microphone">
+    <div class="row between"><b id="micTitle">🎤 Tell the story</b>
+      <button type="button" class="ghost small" id="micClose" title="Close">✕</button></div>
+    <p id="micMsg" class="muted small-text"></p>
+    <div id="micRec" class="hidden">
+      <div class="micrec"><span class="micdot"></span><b id="micTime">0:00</b>
+        <div class="miclevel"><i id="micLevel"></i></div></div>
+      <div class="row wrap">
+        <button type="button" class="primary inline" id="micStop">■ Stop &amp; write it down</button>
+        <button type="button" class="ghost danger" id="micCancel">✕ Cancel</button>
+      </div>
+    </div>
+    <div id="micWork" class="hidden">
+      <div class="dl-track"><div id="micFill" class="dl-fill"></div></div>
+      <div class="row"><button type="button" class="ghost small danger" id="micWorkCancel">✕ Cancel</button></div>
+    </div>
+    <div id="micResult" class="hidden">
+      <textarea id="micText" rows="5" placeholder="What you said appears here – correct it if needed"></textarea>
+      <div class="row wrap">
+        <button type="button" class="primary inline" id="micUse">✓ Put it into the story</button>
+        <button type="button" class="ghost" id="micAgain">🎤 Speak again</button>
+        <button type="button" class="ghost danger" id="micDiscard">✕ Discard</button>
+      </div>
+    </div>
+    <div id="micInsecure" class="hidden">
+      <label class="filebtn">📁 Upload a voice recording (on a phone: record with the recorder app)
+        <input type="file" id="micFile" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.amr,.3gp" /></label>
+    </div>
+  </div>
+
+  <!-- floating status of "Copy a video": visible wherever you are on the page; click = go to the result -->
+  <button type="button" id="importToast" class="importtoast hidden" title="Go to the copied video">
+    <span id="itIcon">⏳</span><span><b id="itTitle">Copying the video…</b><small id="itMsg"></small></span>
+  </button>
+
+  <script src="js/app.js?v=202611302100"></script>
+  <script src="js/livepreview.js?v=1"></script>
+  <script src="js/settings.js?v=19"></script>
+  <script src="js/storylib.js?v=202611301500"></script>
+  <script src="js/layout.js?v=1"></script>
+  <script src="js/assets.js?v=19"></script>
+<script src="js/mouth.js?v=1"></script>
+<script src="js/packs.js?v=1"></script>
+  <script src="js/clips.js?v=4"></script>
+  <script src="js/voices.js?v=1"></script>
+  <script src="js/tasks.js?v=3"></script>
+<script src="js/listen.js?v=2"></script>
+<script src="js/transcript.js?v=1"></script>
+  <script src="js/guide.js?v=3"></script>
+  <script src="js/editor.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+ "style": "Clean digital vector line art with smooth gradient shading. Characters feature exaggerated, expressive facial features typical of South Asian web cartoons with medium builds and rounded proportions. The background is a painted village scene in warm morning or evening sunlight.",
+ "characters": [
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black",
+   "face": "thin moustache",
+   "clothes": "white kurta and green dhoti",
+   "wears_or_carries": "brown sandals",
+   "mood": "neutral"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black",
+   "face": "thin moustache",
+   "clothes": "purple collared shirt and blue dhoti",
+   "wears_or_carries": "red and white gamcha over shoulder",
+   "mood": "smiling"
+  },
+  {
+   "role": "fat villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "fat",
+   "skin": "wheatish",
+   "hair": "short wavy black",
+   "face": "prominent moustache",
+   "clothes": "light yellow short-sleeve kurta and green dhoti",
+   "wears_or_carries": "brown sandals",
+   "mood": "talking or confused"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black",
+   "face": "thin moustache",
+   "clothes": "white short-sleeve shirt and blue dhoti",
+   "wears_or_carries": "none",
+   "mood": "smiling"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black",
+   "face": "thin moustache",
+   "clothes": "yellow short-sleeve shirt and blue dhoti",
+   "wears_or_carries": "none",
+   "mood": "laughing"
+  },
+  {
+   "role": "shopkeeper",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black",
+   "face": "thin moustache",
+   "clothes": "white vest and blue dhoti",
+   "wears_or_carries": "red-bordered white gamcha on shoulder, brown sandals",
+   "mood": "smiling"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "duck",
+   "look": "white feathers, orange bill"
+  }
+ ],
+ "places": [
+  {
+   "name": "village tea stall outdoor seating",
+   "where": "outdoor",
+   "time": "morning",
+   "description": "Dirt path running through a rural Indian village with mud-brick thatched-roof huts, lush green trees, and distant fields under a warm golden sky.",
+   "things_in_it": [
+    "mud huts",
+    "banyan trees",
+    "dirt path",
+    "wooden benches",
+    "bicycle",
+    "shop counter"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "metal kettle",
+   "look": "silver aluminium tea kettle with lid",
+   "moves": "none"
+  },
+  {
+   "name": "clay tea cup",
+   "look": "small unglazed terracotta tea cup (bhadhar)",
+   "moves": "none"
+  },
+  {
+   "name": "glass storage jar",
+   "look": "cylindrical glass jar with metal lid containing snacks",
+   "moves": "none"
+  },
+  {
+   "name": "wooden bench",
+   "look": "long rectangular low wooden bench for sitting",
+   "moves": "none"
+  },
+  {
+   "name": "bicycle",
+   "look": "black vintage roadster bicycle parked near tree",
+   "moves": "none"
+  }
+ ]
+}

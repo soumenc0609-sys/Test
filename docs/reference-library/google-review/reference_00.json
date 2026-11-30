@@ -1,0 +1,127 @@
+{
+ "style": "2D digital animation with thin, consistent black outlines and simple cel-shading. Character proportions are semi-realistic with slightly enlarged heads and expressive faces. The color palette uses dark, muted tones for night scenes, contrasted with warm yellow light from lamps and pops of color in character clothing.",
+ "characters": [
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thick black moustache",
+   "clothes": "grey t-shirt under a dark green sleeveless vest, black trousers",
+   "wears_or_carries": "round brown clay pot with a white cloth cover",
+   "mood": "concerned or talking"
+  },
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thin black moustache",
+   "clothes": "teal short-sleeved polo shirt, black trousers",
+   "wears_or_carries": "red rectangular shopping bag with black handles",
+   "mood": "attentive or surprised"
+  },
+  {
+   "role": "street vendor",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "moustache",
+   "clothes": "light grey sleeveless undershirt, dark grey trousers",
+   "wears_or_carries": "wooden display box with a glass front on a shoulder strap",
+   "mood": "neutral"
+  },
+  {
+   "role": "old traveler",
+   "gender": "man",
+   "age": "old",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "short white hair",
+   "face": "wrinkles",
+   "clothes": "pale yellow kurta, white dhoti",
+   "wears_or_carries": "red travel bag, wooden walking stick",
+   "mood": "neutral"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "black hair tied back",
+   "face": "none",
+   "clothes": "light blue saree with a thin red border",
+   "wears_or_carries": "large red suitcase",
+   "mood": "neutral"
+  },
+  {
+   "role": "village girl",
+   "gender": "girl",
+   "age": "child",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "black hair",
+   "face": "none",
+   "clothes": "simple green dress",
+   "wears_or_carries": "none",
+   "mood": "neutral"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "railway station platform at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A concrete platform next to dark railway tracks under a cloudy night sky. Silhouettes of large leafy trees and small village houses are visible in the background. The area is illuminated by glowing streetlights and light from building windows.",
+   "things_in_it": [
+    "railway tracks",
+    "concrete platform",
+    "station sign board",
+    "small station building with red roof",
+    "streetlights",
+    "concrete benches",
+    "metal fence"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "clay pot",
+   "look": "round terracotta brown pot with a white cloth tied over the opening",
+   "moves": "none"
+  },
+  {
+   "name": "shopping bag",
+   "look": "bright red rectangular bag with black cord handles",
+   "moves": "none"
+  },
+  {
+   "name": "vendor box",
+   "look": "rectangular wooden frame with a glass front panel and a brown strap",
+   "moves": "none"
+  },
+  {
+   "name": "station sign",
+   "look": "large yellow rectangular board mounted on black metal poles",
+   "moves": "none"
+  },
+  {
+   "name": "streetlight",
+   "look": "tall grey metal pole with a curved top and a glowing white lamp",
+   "moves": "none"
+  },
+  {
+   "name": "railway tracks",
+   "look": "parallel grey metal rails on a bed of dark gravel and wooden sleepers",
+   "moves": "none"
+  }
+ ]
+}

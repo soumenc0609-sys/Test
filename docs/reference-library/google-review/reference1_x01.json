@@ -1,0 +1,151 @@
+{
+ "style": "Clean 2D vector animation style with dark outline art, flat color shading with soft gradient highlights, and semi-realistic character proportions. Backgrounds feature painted nocturnal environments with soft moonlight, textured rustic architecture, and dramatic warm light glows emitted from lanterns against dark surroundings.",
+ "characters": [
+  {
+   "role": "elderly villager",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short graying dark hair",
+   "face": "clean-shaven with subtle eye wrinkles",
+   "clothes": "light teal blue short-sleeved buttoned shirt and dark trousers",
+   "wears_or_carries": "none",
+   "mood": "pensive or solemn"
+  },
+  {
+   "role": "middle-aged villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "light beard stubble",
+   "clothes": "maroon short-sleeved buttoned shirt",
+   "wears_or_carries": "none",
+   "mood": "worried or curious"
+  },
+  {
+   "role": "visitor with glasses",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "black-rimmed spectacles and thin mustache",
+   "clothes": "brown short-sleeved polo shirt with collar and dark trousers",
+   "wears_or_carries": "hurricane lantern",
+   "mood": "anxious or startled"
+  },
+  {
+   "role": "villager with mustache",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair graying at temples",
+   "face": "thick black mustache",
+   "clothes": "blue short-sleeved tunic shirt",
+   "wears_or_carries": "fruit basket and lantern",
+   "mood": "sleepy or surprised"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "fair",
+   "hair": "long black hair braided over one shoulder",
+   "face": "red bindi and small yellow earrings",
+   "clothes": "blue saree with purple short-sleeved blouse",
+   "wears_or_carries": "fruit basket",
+   "mood": "calm and mysterious"
+  },
+  {
+   "role": "ghost figure",
+   "gender": "other",
+   "age": "adult",
+   "build": "average",
+   "skin": "pale ghostly",
+   "hair": "hidden under shroud",
+   "face": "featureless white blur",
+   "clothes": "white glowing floating shroud",
+   "wears_or_carries": "none",
+   "mood": "eerie"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "crow",
+   "look": "small black silhouette flying in the sky"
+  }
+ ],
+ "places": [
+  {
+   "name": "mansion entrance steps at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Weathered stone steps leading up to dark pillared portico of an old grand building under a moonlit sky with scattered clouds.",
+   "things_in_it": [
+    "stone stairs",
+    "pillars",
+    "dark doorway",
+    "wild grass"
+   ]
+  },
+  {
+   "name": "courtyard at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Open grassy yard surrounded by concrete perimeter walls with tall palm trees silhouetted against a night sky with full moon.",
+   "things_in_it": [
+    "concrete wall",
+    "palm trees",
+    "grass lawn",
+    "full moon",
+    "small hut"
+   ]
+  },
+  {
+   "name": "interior room at night",
+   "where": "indoor",
+   "time": "night",
+   "description": "Dimly lit rustic indoor space with concrete walls, open wooden doors, and hanging wall lamp.",
+   "things_in_it": [
+    "wooden door",
+    "wall lamp",
+    "small window"
+   ]
+  },
+  {
+   "name": "mansion lawn by day",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Bright green lawn with white flower bushes lining a gray wall beside a traditional building with lush green trees behind.",
+   "things_in_it": [
+    "green lawn",
+    "flower bushes",
+    "boundary wall",
+    "building doorway",
+    "trees"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "hurricane lantern",
+   "look": "glass-cased portable lantern with metal handle casting warm yellow light glow",
+   "moves": "flickers glow"
+  },
+  {
+   "name": "woven fruit basket",
+   "look": "round shallow clay or woven basket overflowing with colorful fruits including apples, oranges, bananas, and watermelon",
+   "moves": "none"
+  },
+  {
+   "name": "wall-mounted lantern",
+   "look": "black metal oil lantern hanging from a wall hook",
+   "moves": "none"
+  }
+ ]
+}

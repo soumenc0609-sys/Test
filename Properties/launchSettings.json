@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "AnimatedVideoStudio": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "hotReloadEnabled": false,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_WATCH_SUPPRESS_BROWSER_REFRESH": "1"
+      }
+    }
+  }
+}

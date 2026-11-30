@@ -1,0 +1,93 @@
+{
+ "style": "Clean digital 2D vector animation with thin black outlines and simple flat shading with subtle soft highlights. Proportions are semi-realistic human caricatures with large expressive eyes and distinct facial features. Backgrounds feature painterly textures on walls and soft gradient skies with detailed digital foliage.",
+ "characters": [
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair with receding hairline",
+   "face": "thick black mustache",
+   "clothes": "lavender short-sleeved collarless shirt, dark brown trousers",
+   "wears_or_carries": "none",
+   "mood": "suspicious and shocked"
+  },
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short wavy black hair",
+   "face": "clean-shaven",
+   "clothes": "light blue-green short-sleeved buttoned shirt, dark grey trousers",
+   "wears_or_carries": "none",
+   "mood": "nervous and fearful"
+  },
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short messy black hair",
+   "face": "short black beard and mustache",
+   "clothes": "magenta long-sleeved buttoned shirt with rolled sleeves, brown trousers",
+   "wears_or_carries": "none",
+   "mood": "frightened"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "fair",
+   "hair": "long black hair tied in a long side braid",
+   "face": "red bindi, pink lips",
+   "clothes": "teal blue saree with light blue border, purple short-sleeved blouse",
+   "wears_or_carries": "red, white, and yellow bangles",
+   "mood": "calm and mysterious"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "boundary wall field (daytime)",
+   "where": "outdoor",
+   "time": "day",
+   "description": "An open grassy ground bounded by a long weathered grey concrete wall. A large leafy tree with a curved trunk stands in the middle, with tall palm trees visible over the top of the wall against a light blue sky.",
+   "things_in_it": [
+    "concrete wall",
+    "leafy tree",
+    "palm trees",
+    "grass ground"
+   ]
+  },
+  {
+   "name": "boundary wall field (nighttime)",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A dark night scene of the same boundary wall area illuminated by a glowing moon and scattered floating fireflies around dark green bushes and a wooden chicken coop.",
+   "things_in_it": [
+    "concrete wall",
+    "leafy tree",
+    "wooden chicken coop",
+    "fireflies",
+    "moon"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "wooden chicken coop",
+   "look": "small elevated wooden shed with red timber walls, yellow frame trim, wire mesh windows, and a tin roof",
+   "moves": "none"
+  },
+  {
+   "name": "fireflies",
+   "look": "small glowing yellow-green points of light scattered floating in the night air",
+   "moves": "flickers"
+  }
+ ]
+}

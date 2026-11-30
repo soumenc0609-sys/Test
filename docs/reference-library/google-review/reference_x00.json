@@ -1,0 +1,175 @@
+{
+ "style": "2D digital cartoon animation with clean black line work and flat to semi-flat color fills. Character proportions feature slightly oversized heads with expressive facial features and distinct moustaches. Backgrounds combine painted atmospheric night landscapes (dark waters, moonlit skies, glowing fireflies) and textured indoor ruins with subtle gradient shading.",
+ "characters": [
+  {
+   "role": "boatman",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "balding top with black hair on sides",
+   "face": "moustache and missing tooth",
+   "clothes": "purple short-sleeve shirt and white dhoti",
+   "wears_or_carries": "bamboo rowing pole",
+   "mood": "focused or startled"
+  },
+  {
+   "role": "traveler in vest",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "dark moustache",
+   "clothes": "greyish-blue t-shirt under a dark teal vest and black trousers",
+   "wears_or_carries": "none",
+   "mood": "anxious"
+  },
+  {
+   "role": "traveler in teal shirt",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair side-parted",
+   "face": "thin moustache",
+   "clothes": "teal short-sleeve collared shirt and dark trousers",
+   "wears_or_carries": "red bag",
+   "mood": "scared or curious"
+  },
+  {
+   "role": "traveler in purple shirt",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "medium black hair",
+   "face": "thick curved moustache",
+   "clothes": "purple long-sleeve button shirt and brown trousers with belt",
+   "wears_or_carries": "none",
+   "mood": "serious"
+  },
+  {
+   "role": "traveler in black shirt",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "messy black hair",
+   "face": "stubble and thin moustache",
+   "clothes": "black long-sleeve shirt and brown trousers",
+   "wears_or_carries": "gold chain neck accessory",
+   "mood": "terrified"
+  },
+  {
+   "role": "ghost man",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "pale ghostly",
+   "hair": "grey or white hair",
+   "face": "hollow eyes and open mouth",
+   "clothes": "torn shirt and tattered white dhoti with blood stains",
+   "wears_or_carries": "none",
+   "mood": "menacing"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "moustache",
+   "clothes": "light green vertical-striped shirt and white dhoti",
+   "wears_or_carries": "sandals",
+   "mood": "neutral"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "crow / heron",
+   "look": "white flying water bird with long wings against night sky"
+  }
+ ],
+ "places": [
+  {
+   "name": "canopied wooden boat on river at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Dark calm river under a dark blue sky with a full moon and flying birds. Shoreline lined with dark foliage and glowing fireflies.",
+   "things_in_it": [
+    "wooden boat",
+    "woven bamboo canopy",
+    "river water",
+    "full moon",
+    "fireflies"
+   ]
+  },
+  {
+   "name": "ruined room with skeletal remains",
+   "where": "indoor",
+   "time": "night",
+   "description": "Dilapidated dark stone room with crumbling brick wall patches, cobwebs in corners, blood spots, and scattered piles of human skulls and bones.",
+   "things_in_it": [
+    "brick wall",
+    "cobwebs",
+    "piles of bones",
+    "skulls",
+    "blood stains"
+   ]
+  },
+  {
+   "name": "village dirt road by green fields",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Bright daylight scene featuring a dirt pathway running along lush green crop fields, tall palm trees, and a large shade tree under a clear blue sky.",
+   "things_in_it": [
+    "dirt path",
+    "green fields",
+    "palm trees",
+    "large banyan tree"
+   ]
+  },
+  {
+   "name": "cremation ground",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Open grassy field near a river with wooden pyres burning bright orange flames, dirt path, and stone grave markers.",
+   "things_in_it": [
+    "wooden pyres",
+    "fire",
+    "stone markers",
+    "dirt road",
+    "river"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "covered wooden boat",
+   "look": "traditional long brown wooden riverboat with an arched woven bamboo lattice canopy",
+   "moves": "sways on water"
+  },
+  {
+   "name": "bamboo rowing pole",
+   "look": "long slender wooden stick used for propelling a boat",
+   "moves": "swings side to side"
+  },
+  {
+   "name": "currency notes",
+   "look": "green paper bank note with rupee symbol",
+   "moves": "held in hand"
+  },
+  {
+   "name": "clay water pot",
+   "look": "spherical terracotta brown earthenware pot covered at top",
+   "moves": "none"
+  },
+  {
+   "name": "cremation pyre fire",
+   "look": "stacked rectangular wooden logs burning with tall yellow-orange flames",
+   "moves": "flickers"
+  }
+ ]
+}

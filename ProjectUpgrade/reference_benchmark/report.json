@@ -1,0 +1,17 @@
+{
+ "size": [
+  854,
+  480
+ ],
+ "fps": 30,
+ "frames": 840,
+ "expected": 840,
+ "seconds": 32.4,
+ "framesPerSecond": 25.89,
+ "workers": "auto",
+ "rendererLog": [
+  "CARTOON: Renderer: E:\\Animation project\\AnimatedVideoStudio_2D (1)\\AnimatedVideoStudio\\Renderer2D\\render2d.py (changed 2026-11-29 17:06:52) | Python 3.12.10 (C:\\Program Files\\Python312\\python.exe) | Pillow 13.0.0 | look story, 30 fps, drawings on ones | numpy no",
+  "CARTOON: Memory: 4.5 GB free - drawing with 3 worker(s) instead of 11"
+ ],
+ "video": "E:\\Animation project\\AnimatedVideoStudio_2D (1)\\AnimatedVideoStudio\\ProjectUpgrade\\reference_benchmark\\benchmark.mp4"
+}

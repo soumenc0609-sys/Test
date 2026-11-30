@@ -1,0 +1,23 @@
+{
+  "natural":   { "name": "Natural", "values": { "contrast": 0.06, "saturation": 0.05, "vibrance": 0.1 } },
+  "cinematic": { "name": "Cinematic", "values": { "contrast": 0.18, "saturation": -0.08, "highlights": -0.15, "shadows": 0.05, "fade": 0.06, "vignette": 0.3,
+                 "balance": { "shadows": [-0.08, 0.0, 0.1], "mids": [0, 0, 0], "highs": [0.08, 0.03, -0.06] } } },
+  "warm":      { "name": "Warm", "values": { "temperature": 0.35, "saturation": 0.08, "tint": 0.04 } },
+  "cool":      { "name": "Cool", "values": { "temperature": -0.35, "saturation": -0.03 } },
+  "bright":    { "name": "Bright", "values": { "exposure": 0.35, "shadows": 0.2, "contrast": -0.04, "vibrance": 0.12 } },
+  "dark":      { "name": "Dark", "values": { "exposure": -0.45, "contrast": 0.12, "highlights": -0.1, "vignette": 0.25 } },
+  "golden":    { "name": "Golden Hour", "values": { "temperature": 0.5, "tint": 0.08, "highlights": 0.1, "saturation": 0.12, "fade": 0.04,
+                 "balance": { "shadows": [0, 0, 0], "mids": [0.05, 0.02, -0.04], "highs": [0.12, 0.06, -0.08] } } },
+  "moonlight": { "name": "Moonlight", "values": { "exposure": -0.6, "temperature": -0.6, "saturation": -0.35, "contrast": 0.1, "highlights": -0.1, "vignette": 0.35,
+                 "balance": { "shadows": [-0.05, 0.0, 0.12], "mids": [-0.04, 0.0, 0.08], "highs": [0, 0, 0] } } },
+  "horror":    { "name": "Horror", "values": { "exposure": -0.35, "saturation": -0.5, "contrast": 0.3, "tint": -0.12, "temperature": -0.2, "vignette": 0.55, "grain": 0.25,
+                 "balance": { "shadows": [-0.04, 0.06, 0.04], "mids": [0, 0, 0], "highs": [0, 0, 0] } } },
+  "fantasy":   { "name": "Fantasy", "values": { "saturation": 0.3, "vibrance": 0.25, "highlights": 0.15, "tint": 0.12, "fade": 0.05,
+                 "balance": { "shadows": [0.04, 0.0, 0.1], "mids": [0, 0, 0], "highs": [0.06, 0.0, 0.12] } } },
+  "vintage":   { "name": "Vintage", "values": { "saturation": -0.3, "fade": 0.18, "temperature": 0.22, "contrast": -0.08, "grain": 0.3, "vignette": 0.3,
+                 "balance": { "shadows": [0.06, 0.04, -0.02], "mids": [0, 0, 0], "highs": [0.05, 0.03, -0.05] } } },
+  "dramatic":  { "name": "Dramatic", "values": { "contrast": 0.35, "saturation": -0.12, "highlights": -0.2, "shadows": -0.12, "vignette": 0.45, "sharpness": 0.25 } },
+  "children":  { "name": "Children's Animation", "values": { "saturation": 0.35, "vibrance": 0.3, "exposure": 0.15, "contrast": 0.08, "shadows": 0.12 } },
+  "village":   { "name": "Indian Village Cinematic", "values": { "temperature": 0.22, "saturation": 0.12, "vibrance": 0.15, "contrast": 0.12, "highlights": -0.08, "fade": 0.03, "vignette": 0.2,
+                 "balance": { "shadows": [-0.02, 0.02, 0.04], "mids": [0, 0, 0], "highs": [0.06, 0.04, -0.04] } } }
+}

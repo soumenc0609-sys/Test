@@ -1,0 +1,238 @@
+{
+ "style": "2D digital cartoon animation with clean, bold black outlines and smooth vector styling. Uses rich cell shading with soft gradients for dynamic lighting like warm lantern glows and cool night moonlight. Characters have expressive, stylized facial proportions with large eyes and animated gestures, set against beautifully painted rural Indian landscape backgrounds.",
+ "characters": [
+  {
+   "role": "village elder",
+   "gender": "man",
+   "age": "old",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "short white hair",
+   "face": "white beard and moustache, forehead wrinkles",
+   "clothes": "white sleeveless vest or short kurta, white traditional dhoti",
+   "wears_or_carries": "black umbrella, walking stick",
+   "mood": "wise, surprised"
+  },
+  {
+   "role": "plump villager / shopkeeper",
+   "gender": "man",
+   "age": "adult",
+   "build": "fat",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "thick black moustache",
+   "clothes": "pale yellow short-sleeved kurta, green or blue checkered lungi",
+   "wears_or_carries": "red gamcha over shoulder",
+   "mood": "smug, proud, laughing"
+  },
+  {
+   "role": "mischievous villager / trickster",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "messy spiky black hair",
+   "face": "thin moustache, sly smirk",
+   "clothes": "yellow short-sleeved kurta, green plaid lungi, leather sandals",
+   "wears_or_carries": "none",
+   "mood": "sly, scheming, excited"
+  },
+  {
+   "role": "thief / poor villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thin moustache, wide nervous eyes",
+   "clothes": "dark grey short kurta or faded blue shirt, dark grey shorts or dhoti",
+   "wears_or_carries": "cloth sack",
+   "mood": "scared, sneaky, bewildered"
+  },
+  {
+   "role": "tea stall owner",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short dark hair",
+   "face": "clean-shaven or light moustache",
+   "clothes": "white tank top vest, blue lungi",
+   "wears_or_carries": "red checkered gamcha over shoulder",
+   "mood": "attentive"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "black hair tied in a neat low bun",
+   "face": "red bindi on forehead",
+   "clothes": "colourful traditional saree in pink, green, yellow, or teal",
+   "wears_or_carries": "bangles, earthen clay pot, wicker basket",
+   "mood": "smiling, curious, gossiping"
+  },
+  {
+   "role": "village old woman",
+   "gender": "woman",
+   "age": "old",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "white hair",
+   "face": "wrinkled, red bindi",
+   "clothes": "simple light grey or white saree with thin border draped over head",
+   "wears_or_carries": "bangles",
+   "mood": "amused, astonished"
+  },
+  {
+   "role": "village young man",
+   "gender": "man",
+   "age": "teen",
+   "build": "slim",
+   "skin": "wheatish",
+   "hair": "neat short black hair",
+   "face": "clean-shaven",
+   "clothes": "blue or green short-sleeved shirt, white dhoti or brown trousers",
+   "wears_or_carries": "none",
+   "mood": "curious, amused"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "cow",
+   "look": "brown domestic Indian cattle standing near a hut"
+  },
+  {
+   "kind": "duck",
+   "look": "small white ducks waddling near a village pond path"
+  }
+ ],
+ "places": [
+  {
+   "name": "riverside village landscape",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Lush rural landscape with a wide winding river, wooden boats, palm trees, banana plants, thatched mud huts, and a grand brick mansion in the background under cloudy monsoon skies.",
+   "things_in_it": [
+    "mud huts",
+    "brick mansion",
+    "river",
+    "wooden boat",
+    "palm tree",
+    "paddy field",
+    "dirt path"
+   ]
+  },
+  {
+   "name": "village tea stall",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Open-air bamboo tea shop with wooden benches, shelves filled with glass jars, an earthen stove with a boiling kettle, facing dirt paths and green fields.",
+   "things_in_it": [
+    "wooden bench",
+    "tea kettle",
+    "tea glass",
+    "glass snack jar",
+    "earthen stove",
+    "thatched roof shelter"
+   ]
+  },
+  {
+   "name": "banyan tree village square",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Open village gathering area beneath a grand banyan tree with thick aerial roots, surrounded by mud houses and a lily pond.",
+   "things_in_it": [
+    "banyan tree",
+    "mud hut",
+    "lily pond",
+    "wooden chair",
+    "dirt ground"
+   ]
+  },
+  {
+   "name": "village dirt street",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Winding dirt road running through a village of thatched mud huts, shaded by mango trees and palm trees.",
+   "things_in_it": [
+    "mud hut",
+    "rickshaw",
+    "bamboo fence",
+    "mango tree",
+    "dirt path"
+   ]
+  },
+  {
+   "name": "wooden storehouse shed",
+   "where": "indoor",
+   "time": "night",
+   "description": "Rustic wooden storehouse with hay scattered on the floor, open barn doors revealing the starry night sky, illuminated by a hanging hurricane lantern.",
+   "things_in_it": [
+    "wooden wall",
+    "wooden barn door",
+    "haystack",
+    "hurricane lantern",
+    "shovel",
+    "large clay pot"
+   ]
+  },
+  {
+   "name": "mud house courtyard",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Front porch of a traditional mud hut decorated with painted wall art, glowing under a warm wall lantern beneath a starry night sky with a crescent moon.",
+   "things_in_it": [
+    "mud hut",
+    "tiled roof porch",
+    "hurricane lantern",
+    "bicycle",
+    "clay pot",
+    "woven mat"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "large terracotta sweet pot",
+   "look": "large round earthenware pot filled with traditional Indian sweets, painted with white decorative folk patterns",
+   "moves": "none"
+  },
+  {
+   "name": "hurricane lantern",
+   "look": "classic glass and metal fuel oil lamp with a handle",
+   "moves": "flickers"
+  },
+  {
+   "name": "tea kettle and glass tumblers",
+   "look": "metallic tea kettle sitting next to small clear glass cups filled with milk tea",
+   "moves": "none"
+  },
+  {
+   "name": "glass snack jar",
+   "look": "transparent cylindrical glass jar with a metal lid filled with dry bakery snacks",
+   "moves": "none"
+  },
+  {
+   "name": "black umbrella",
+   "look": "classic black rain umbrella with a hooked wooden handle",
+   "moves": "sways"
+  },
+  {
+   "name": "cloth sack",
+   "look": "coarse brown burlap or canvas sack tied at the top",
+   "moves": "none"
+  },
+  {
+   "name": "cycle rickshaw",
+   "look": "three-wheeled human-powered passenger tricycle with a red fabric canopy",
+   "moves": "none"
+  },
+  {
+   "name": "small brass bell",
+   "look": "tiny metallic bell attached to the bottom of an earthenware pot",
+   "moves": "sways"
+  }
+ ]
+}

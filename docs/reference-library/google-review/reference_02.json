@@ -1,0 +1,181 @@
+{
+ "style": "The animation features clean, uniform black outlines with flat colors and minimal soft-edged shading on characters. Proportions are semi-realistic with slightly enlarged heads and expressive facial features. Backgrounds are painted with soft gradients and simplified shapes for foliage, using atmospheric lighting like moonbeams and lamp glows for night scenes.",
+ "characters": [
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "thick black moustache, tired eyes with dark circles",
+   "clothes": "teal short-sleeved polo shirt",
+   "wears_or_carries": "none",
+   "mood": "concerned"
+  },
+  {
+   "role": "elderly shopkeeper",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "bald on top with white hair on the sides",
+   "face": "full white beard and moustache, forehead wrinkles",
+   "clothes": "maroon short-sleeved shirt, white dhoti",
+   "wears_or_carries": "none",
+   "mood": "surprised and warning"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "messy black hair",
+   "face": "thin black moustache and goatee",
+   "clothes": "black long-sleeved shirt unbuttoned at the neck, brown trousers, black belt",
+   "wears_or_carries": "gold chain, wristwatch",
+   "mood": "serious"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "black hair, slightly long at the back",
+   "face": "thick black handlebar moustache",
+   "clothes": "purple long-sleeved shirt, dark brown trousers, black belt",
+   "wears_or_carries": "none",
+   "mood": "stern"
+  },
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "black moustache",
+   "clothes": "grey t-shirt under a dark green sleeveless vest, black trousers",
+   "wears_or_carries": "none",
+   "mood": "neutral"
+  },
+  {
+   "role": "boatman",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "bald on top with black hair on the sides",
+   "face": "black moustache, thick eyebrows",
+   "clothes": "tan short-sleeved kurta, white lungi",
+   "wears_or_carries": "red gamcha over shoulder",
+   "mood": "observant"
+  },
+  {
+   "role": "boatman",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "curly black hair",
+   "face": "black moustache",
+   "clothes": "light purple short-sleeved kurta, white lungi",
+   "wears_or_carries": "none",
+   "mood": "serious"
+  },
+  {
+   "role": "village boy",
+   "gender": "boy",
+   "age": "teen",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "none",
+   "clothes": "teal t-shirt, black trousers",
+   "wears_or_carries": "red bag",
+   "mood": "neutral"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "village shop interior",
+   "where": "indoor",
+   "time": "night",
+   "description": "A dimly lit room with wooden shelves and a counter. A warm glow comes from a table lamp.",
+   "things_in_it": [
+    "wooden shelves",
+    "metal cooking pots",
+    "wooden counter",
+    "table lamp",
+    "glass storage jars"
+   ]
+  },
+  {
+   "name": "village path",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A dirt path under a full moon and cloudy sky. Silhouetted trees and fireflies are visible in the darkness.",
+   "things_in_it": [
+    "dirt path",
+    "trees",
+    "fireflies",
+    "full moon",
+    "power lines",
+    "wooden fence"
+   ]
+  },
+  {
+   "name": "inside a traditional boat",
+   "where": "outdoor",
+   "time": "night",
+   "description": "The interior of a wooden boat with a curved bamboo roof, looking out onto a dark river under a moonlit sky.",
+   "things_in_it": [
+    "wooden boat",
+    "curved bamboo roof",
+    "river water",
+    "distant treeline"
+   ]
+  },
+  {
+   "name": "riverbank jetty",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A simple wooden plank walkway leading from the water to a grassy bank.",
+   "things_in_it": [
+    "wooden planks",
+    "river water",
+    "grass"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "metal cooking pots",
+   "look": "large, grey metal pots with lids and side handles",
+   "moves": "none"
+  },
+  {
+   "name": "table lamp",
+   "look": "small lamp with a yellow conical shade and round base, emitting warm light",
+   "moves": "none"
+  },
+  {
+   "name": "clay pot",
+   "look": "round, reddish-brown earthenware pot",
+   "moves": "none"
+  },
+  {
+   "name": "traditional wooden boat",
+   "look": "large brown wooden boat with a ribbed interior and curved roof",
+   "moves": "none"
+  },
+  {
+   "name": "sandals",
+   "look": "simple brown and red flip-flop style footwear",
+   "moves": "none"
+  }
+ ]
+}

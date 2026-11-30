@@ -1,0 +1,21 @@
+# kinds of people seen in the reference videos that the story reader has no role name for
+Shopkeeper;oldman;dhoti;bald;longbeard;#c98e63;#8e2a3a;#f4f1e8;#c9c2b0;#e6e3dc;;oldman;1;an elderly shopkeeper, bald on top with white hair at the sides and a full white beard, a maroon half-sleeve shirt and a white dhoti
+Street vendor;man;shirt;short;mustache,bag;#b07a4e;#c9c8c0;#4a4a50;#8e6b3e;#15100d;;male;1;a thin street vendor with a moustache, a light grey sleeveless undershirt and dark grey trousers, a wooden display box on a shoulder strap
+Henchman;man;shirt;spiky;beard,necklace;#b88a66;#1f1f22;#8a6a48;#c9a227;#15100d;angry;male;1;a sharp-faced henchman with messy black hair, a moustache and a goatee, a black long-sleeved shirt with rolled sleeves, light brown trousers and a thin gold chain
+Boss;fatman;shirt;bald;mustache;#c98e63;#a8607a;#1f4a4f;#6b4a2e;#15100d;serious;male;1.05;a heavy boss, balding with black hair at the sides and a very thick black moustache, a mauve collared shirt and dark teal trousers
+Zombie villager;man;rags;short;;#aab8b0;#4a6a9a;#e8e2d2;#7a1f1f;#15100d;angry;male;1;a dead villager walking: pale grey-green skin, dark hollow eyes, a torn blue shirt and a tattered white dhoti with dark red stains
+Old ghost;oldman;rags;spiky;mustache;#b8c2b8;#6a4a8a;#e8e2d2;#7a1f1f;#e6e3dc;angry;oldman;1;the ghost of an old man: pale skin, messy white hair and moustache, a torn purple shirt and a tattered white dhoti
+White ghost;ghost;;;float;;#f1f4f6;;;;;female;1;a white glowing figure in a floating shroud with no face
+Assistant;man;shirt;short;bag;#8a5a3c;#c9a877;#26262b;#5a6a3a;#15100d;;male;1;a dark-skinned helper in a tan collared shirt and black trousers carrying an olive-green medicine case
+Mansion master;man;shirt;short;glasses,mustache,lantern;#c98e63;#7a5a3a;#2e2a2a;#c9c2b0;#15100d;serious;male;1;the master of an old mansion with neat black hair, black-rimmed glasses and a neat moustache, a brown collared shirt and dark trousers, holding a hurricane lantern
+Fruit seller;woman;saree;braid;bindi,earrings,pot;#e0b088;#2a6fb0;#7a4fa0;#9cc7e0;#15100d;;female;1;a village woman selling fruit: a long side braid, red bindi, yellow earrings, a blue saree with a purple blouse and a basket
+Tea stall owner;fatman;lungi;short;mustache;#c98e63;#f1e0a0;#3f7a4a;#c9c2b0;#15100d;happy;male;1;a stout tea-stall owner with a moustache, a pale yellow half-sleeve kurta and a green lungi
+Village elder;oldman;dhoti;short;mustache,shawl,stick;#c98e63;#f4f1e8;#f4f1e8;#c9b08a;#e6e3dc;serious;oldman;1;a respected village elder with short white hair and a white moustache, a white kurta and dhoti with a cream shawl, seated under the banyan tree in the village-crowd videos
+Checked-lungi villager;man;lungi;short;;#b07a4e;#e8d98a;#3f7a4a;#f1eee6;#15100d;happy;male;1;a young villager with tousled black hair, a pale yellow half-sleeve shirt and a green checked lungi
+Village woman in yellow;woman;saree;bun;bindi,earrings;#b07a4e;#d9a02a;#2e7a4a;#c0392b;#15100d;;female;1;a village woman in a yellow saree with a green blouse and a red border, hair in a bun
+Second sadhu;fatman;robe;bun;longbeard,tilak;#b07a4e;#e8641e;#e8641e;#f2c14e;#15100d;;male;1;a stout holy man in saffron robes with a black top knot and a thick black beard
+Bedridden woman;woman;saree;long;necklace,bindi;#e0b088;#6a3fa0;#6a3fa0;#e2b23a;#15100d;sad;female;1;a sick woman in a purple saree with a pearl necklace, long loose hair
+Vest boy;teenboy;vest;short;;#c98e63;#9a8a2a;#f4f1e8;#c9c2b0;#15100d;happy;boy;1;a cheerful teenage village boy with thick black hair, an olive-yellow buttoned sleeveless vest and a white dhoti
+Bare-chested villager;fatman;dhoti;bald;gamchha,janeu;#c98e63;#c98e63;#f7f3e8;#e8641e;#15100d;;male;1;a pot-bellied bald villager in only a white dhoti, an orange gamcha over the shoulder, as the stout men of the comic videos
+Old scholar;oldman;robe;bald;longbeard,glasses;#e0b088;#2a4a8a;#2a4a8a;#b0221f;#e6e3dc;serious;oldman;1;an old court scholar with a high bald head, bushy white side hair, a long white beard and a monocle, a deep blue robe
+Night watchman;man;kurta;short;mustache,turban,lantern,stick;#b07a4e;#5a6a7a;#f4f1e8;#b0221f;#15100d;serious;male;1;a night watchman with a turban and a moustache, a grey-blue kurta, a dhoti, a lantern and a staff

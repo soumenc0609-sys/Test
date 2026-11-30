@@ -1,0 +1,121 @@
+{
+ "style": "Clean 2D vector animation with medium black line outlines, cell shading, and soft warm lighting overlays to simulate lantern glow. Character proportions are semi-realistic with expressive facial features. The backgrounds feature dark, atmospheric painted digital environments dominated by night tones of deep blue, black, and earthy greens.",
+ "characters": [
+  {
+   "role": "old bullock cart driver",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short curly graying black hair",
+   "face": "thin dark moustache and visible teeth when speaking",
+   "clothes": "teal short-sleeved buttoned kurta and white dhoti",
+   "wears_or_carries": "wooden driving stick",
+   "mood": "talkative and watchful"
+  },
+  {
+   "role": "middle-aged passenger villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "thick black moustache and wide expressive eyes",
+   "clothes": "dull lavender short-sleeved kurta and dark brown trousers",
+   "wears_or_carries": "none",
+   "mood": "frightened and tense"
+  },
+  {
+   "role": "younger passenger villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "short black wavy hair",
+   "face": "short black stubble beard",
+   "clothes": "maroon short-sleeved shirt and dark grey trousers",
+   "wears_or_carries": "none",
+   "mood": "attentive and curious"
+  },
+  {
+   "role": "mansion resident",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "neat black hair",
+   "face": "black-rimmed spectacles and neat moustache",
+   "clothes": "brown polo collared shirt and dark trousers",
+   "wears_or_carries": "hurricane lantern",
+   "mood": "serious and calm"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "oxen",
+   "look": "pair of white bulls with dark horns, humped shoulders, and wooden yoke"
+  }
+ ],
+ "places": [
+  {
+   "name": "inside bullock cart canopy",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Enclosed space inside a woven bamboo canopy on a cart illuminated by the warm yellow glow of a glass lantern.",
+   "things_in_it": [
+    "woven bamboo canopy",
+    "bamboo floor",
+    "hurricane lantern"
+   ]
+  },
+  {
+   "name": "rural village dirt road",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Dirt path running alongside tall grass fields and palm trees under a dark cloudy sky with a full moon and glowing fireflies.",
+   "things_in_it": [
+    "dirt road",
+    "tall grass",
+    "palm trees",
+    "full moon",
+    "fireflies"
+   ]
+  },
+  {
+   "name": "old mansion courtyard",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Spacious green lawn enclosed by boundary walls and lit gate pillars, leading to an ancestral two-story mansion with illuminated arched entryways.",
+   "things_in_it": [
+    "two-story mansion",
+    "boundary wall",
+    "gate pillars",
+    "pillar lamps",
+    "full moon"
+   ]
+  },
+  {
+   "name": "roadside banyan tree grove",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Grassy roadside with a large banyan tree enclosed inside a bamboo lattice fence under moonlit skies.",
+   "things_in_it": [
+    "banyan tree",
+    "bamboo fence",
+    "moon"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "covered bullock cart",
+   "look": "Traditional wooden two-wheeled cart with large spoked wooden wheels and a arched woven bamboo hood",
+   "moves": "rolls forward along dirt paths"
+  },
+  {
+   "name": "hurricane lantern",
+   "look": "Vintage metal kerosene lamp with clear glass cover emitting yellow light",
+   "moves": "flickers soft warm light"
+  }
+ ]
+}

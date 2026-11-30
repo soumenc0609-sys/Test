@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 10 is the current LTS. If you only have the .NET 8/9 SDK, change this to net8.0 or net9.0. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AnimatedVideoStudio</RootNamespace>
+    <AssemblyName>AnimatedVideoStudio</AssemblyName>
+    <!-- make-package.ps1 sets the version of a package (date-based): -p:Version=2026.11.15.1830 -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The Blender script must travel with the website when you publish to IIS -->
+    <None Update="BlenderScripts\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <!-- The 2D story-cartoon renderer (Python + Pillow) -->
+    <None Update="Renderer2D\**\*.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <!-- 🎞 Editing Studio: the colour presets shared by the engine and the website -->
+    <!-- 📚 the built-in Bangla stock dictionary (MIT, see Data/bangla-dictionary.LICENSE.txt) -->
+    <Content Update="Data\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- 🇮🇳 the optional Hindi word list (GPL, see Data/hindi/README.txt): read at run time only -->
+    <None Update="Data\**\*.dic">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Update="Data\**\*.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <Content Update="Renderer2D\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <None Remove="Renderer2D\**\__pycache__\**" />
+    <None Remove="BlenderScripts\**\__pycache__\**" />
+    <!-- text-driven lip-sync (Python; faster-whisper optional) -->
+    <None Update="LipSync\**\*.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Remove="LipSync\**\__pycache__\**" />
+    <!-- "Make the character from a photo" (Python + MediaPipe) -->
+    <None Update="PhotoAnalysis\**\*.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Remove="PhotoAnalysis\**\__pycache__\**" />
+    <!-- DaVinci Resolve Studio automation (the website drives Resolve Studio with it) -->
+    <None Update="ResolveScripts\**\*.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Remove="ResolveScripts\**\__pycache__\**" />
+    <!-- The website starts install-tools.ps1 -RealisticOnly itself ("Install realistic people"), also under IIS -->
+    <None Update="install-tools.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Generated videos and temp files are never part of the build -->
+    <Content Remove="App_Data\**" />
+    <None Remove="App_Data\**" />
+    <!-- the test project lives in its own folder and builds on its own -->
+    <Compile Remove="tests\**" />
+    <Content Remove="tests\**" />
+    <None Remove="tests\**" />
+    <!-- packages made by make-package.ps1, and the installer scripts that travel next to (not inside) the website -->
+    <Compile Remove="dist\**" />
+    <Content Remove="dist\**" />
+    <None Remove="dist\**" />
+    <Content Remove="deploy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- asset library + project metadata (App_Data/studio.db), see docs/ARCHITECTURE.md -->
+    <PackageReference Include="Anthropic" Version="13.9.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,102 @@
+{
+ "style": "The style features clean, medium-weight black outlines with mostly flat colors and simple cell shading for characters. Backgrounds are more detailed with painterly textures, depicting grimy walls, exposed brickwork, and soft gradients to create a dark atmosphere. Character proportions are semi-realistic with slightly enlarged heads and expressive facial features.",
+ "characters": [
+  {
+   "role": "villainous man",
+   "gender": "man",
+   "age": "adult",
+   "build": "strong",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "thick black moustache, angry eyebrows",
+   "clothes": "purple button-down shirt, dark brown trousers, black belt with silver buckle, brown shoes",
+   "wears_or_carries": "none",
+   "mood": "angry and commanding"
+  },
+  {
+   "role": "villainous man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "short black beard and moustache, aggressive expression",
+   "clothes": "black button-down shirt, light brown trousers, black belt with silver buckle, black shoes",
+   "wears_or_carries": "gold chain, wristwatch with black strap",
+   "mood": "aggressive and suspicious"
+  },
+  {
+   "role": "scared villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "thin black moustache, wide worried eyes",
+   "clothes": "teal short-sleeved shirt, black trousers",
+   "wears_or_carries": "red shopping bag, brown sandals",
+   "mood": "terrified"
+  },
+  {
+   "role": "scared villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "black moustache, fearful expression",
+   "clothes": "grey short-sleeved shirt under a long teal sleeveless vest, black trousers",
+   "wears_or_carries": "brown sandals",
+   "mood": "fearful and submissive"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "abandoned dark room",
+   "where": "indoor",
+   "time": "night",
+   "description": "A grimy, dilapidated room with dark grey walls showing patches of exposed red brick. It contains old medical equipment and dark wooden doors and shutters, creating an eerie, haunted atmosphere.",
+   "things_in_it": [
+    "metal bed frame",
+    "wooden throne chair",
+    "medical side table",
+    "double wooden doors",
+    "shuttered window",
+    "piles of bones"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "metal hospital bed",
+   "look": "old, white-painted iron frame with some rust and a plain white sheet",
+   "moves": "none"
+  },
+  {
+   "name": "wooden throne chair",
+   "look": "large, dark brown ornate wooden chair with a high back, appearing old and slightly damaged",
+   "moves": "none"
+  },
+  {
+   "name": "medical side table",
+   "look": "small, white-painted wooden table with a drawer and shelf, holding various jars and trays",
+   "moves": "none"
+  },
+  {
+   "name": "pile of human bones",
+   "look": "heaps of off-white skulls and various skeletal bones scattered on the floor",
+   "moves": "none"
+  },
+  {
+   "name": "green mist",
+   "look": "translucent, wavy green vapor or smoke",
+   "moves": "drifts across the room"
+  },
+  {
+   "name": "red shopping bag",
+   "look": "bright red rectangular bag with dark handles",
+   "moves": "none"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "style": "The animation features thin, consistent black outlines with mostly flat colors and simple gradients for lighting effects. Character proportions are semi-realistic with slightly enlarged heads and expressive eyes. Backgrounds are painted with soft, textured brushes to create an atmospheric night setting using a palette of dark blues, deep greens, and warm yellows for light sources.",
+ "characters": [
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "black moustache",
+   "clothes": "teal polo shirt, black trousers, brown sandals",
+   "wears_or_carries": "red rectangular shopping bag with black handles",
+   "mood": "concerned and alert"
+  },
+  {
+   "role": "village man",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "short black hair",
+   "face": "black moustache",
+   "clothes": "grey t-shirt under a dark green sleeveless vest, black trousers, brown sandals",
+   "wears_or_carries": "clay pot with a white cloth cover",
+   "mood": "observant"
+  },
+  {
+   "role": "shopkeeper",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "brown",
+   "hair": "bald on top with white hair on the sides",
+   "face": "full white beard and moustache",
+   "clothes": "maroon kurta",
+   "wears_or_carries": "none",
+   "mood": "neutral"
+  },
+  {
+   "role": "customer",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "brown",
+   "hair": "black hair",
+   "face": "black moustache",
+   "clothes": "purple shirt",
+   "wears_or_carries": "none",
+   "mood": "neutral"
+  }
+ ],
+ "animals": [],
+ "places": [
+  {
+   "name": "dark village road",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A dirt path winding through a rural area at night. The ground is dark earth, bordered by deep green grass and bushes. Silhouettes of palm trees and leafy trees stand against a dark, cloudy sky.",
+   "things_in_it": [
+    "dirt road",
+    "palm trees",
+    "bushes",
+    "cloudy sky"
+   ]
+  },
+  {
+   "name": "roadside eatery",
+   "where": "outdoor",
+   "time": "night",
+   "description": "A simple open-sided structure with a corrugated metal roof supported by wooden pillars. The interior is lit by warm lamps, showing wooden tables and benches. The surrounding woods are dark and filled with small glowing fireflies.",
+   "things_in_it": [
+    "corrugated metal roof",
+    "wooden pillars",
+    "wooden tables",
+    "wooden benches",
+    "wooden counter",
+    "shelves",
+    "fireflies"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "clay pot",
+   "look": "round terracotta-colored pot with a white cloth tied over the top",
+   "moves": "sways slightly as it is carried"
+  },
+  {
+   "name": "flashlight",
+   "look": "black handheld device emitting a bright white beam of light",
+   "moves": "beam moves across the ground"
+  },
+  {
+   "name": "table lamp",
+   "look": "yellow base with a white conical shade, emitting a warm yellow glow",
+   "moves": "none"
+  },
+  {
+   "name": "hurricane lantern",
+   "look": "traditional metal lantern with a glass chimney, hanging from a beam",
+   "moves": "flickers slightly"
+  },
+  {
+   "name": "metal cooking pots",
+   "look": "large silver-grey pots with lids and side handles, arranged on shelves",
+   "moves": "none"
+  },
+  {
+   "name": "food plates",
+   "look": "white plates containing portions of rice and colorful curries",
+   "moves": "none"
+  },
+  {
+   "name": "wooden signboard",
+   "look": "rectangular wooden board with local script hanging above the eatery entrance",
+   "moves": "none"
+  }
+ ]
+}

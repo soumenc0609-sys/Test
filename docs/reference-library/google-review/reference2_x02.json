@@ -1,0 +1,175 @@
+{
+ "style": "Hand-drawn 2d digital cartoon animation with clean black ink line weights and soft cel-shaded lighting. Characters feature exaggerated, expressive facial features and stylized proportions typical of Indian folklore animations. Backgrounds are painterly with rich textures, warm earth tones for daytime village settings, and cool deep blues and purples for nocturnal scenes.",
+ "characters": [
+  {
+   "role": "villager",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short curly black hair",
+   "face": "thin moustache",
+   "clothes": "white short-sleeve kurta, green and teal checked lungi",
+   "wears_or_carries": "brown flip-flops",
+   "mood": "cheerful or conspiring"
+  },
+  {
+   "role": "villager accomplice",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "short straight black hair",
+   "face": "thin moustache",
+   "clothes": "blue shirt, white dhoti",
+   "wears_or_carries": "brown sandals",
+   "mood": "nervous or scheming"
+  },
+  {
+   "role": "thief",
+   "gender": "man",
+   "age": "adult",
+   "build": "thin",
+   "skin": "wheatish",
+   "hair": "covered head",
+   "face": "grey face mask covering nose and mouth",
+   "clothes": "grey long-sleeve tunic, grey trousers",
+   "wears_or_carries": "dark turban, grey shoulder sack",
+   "mood": "sneaky"
+  },
+  {
+   "role": "village elder",
+   "gender": "man",
+   "age": "old",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "white hair and beard",
+   "face": "wrinkled face with white beard",
+   "clothes": "white kurta, white dhoti, draped scarf over shoulder",
+   "wears_or_carries": "wooden chair",
+   "mood": "wise and authoritative"
+  },
+  {
+   "role": "villager bystander",
+   "gender": "man",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "short black hair",
+   "face": "none",
+   "clothes": "various dhotis, kurtas, and plaid shirts",
+   "wears_or_carries": "none",
+   "mood": "curious or amused"
+  },
+  {
+   "role": "village woman",
+   "gender": "woman",
+   "age": "adult",
+   "build": "average",
+   "skin": "wheatish",
+   "hair": "long tied-back black hair",
+   "face": "none",
+   "clothes": "traditional colored sarees",
+   "wears_or_carries": "none",
+   "mood": "surprised or watching"
+  }
+ ],
+ "animals": [
+  {
+   "kind": "cow",
+   "look": "white and brown bovine animals resting in a dark barn"
+  }
+ ],
+ "places": [
+  {
+   "name": "village barn exterior",
+   "where": "outdoor",
+   "time": "evening",
+   "description": "Dirt courtyard with a wooden barn door, stacked haystacks, palm trees, and distant huts under a warm sunset sky.",
+   "things_in_it": [
+    "barn door",
+    "haystack",
+    "mud huts",
+    "palm trees",
+    "farming sickle"
+   ]
+  },
+  {
+   "name": "village path at night",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Dark dirt pathway winding through rural village houses under a blue night sky with a crescent moon and stars.",
+   "things_in_it": [
+    "mud houses",
+    "banana trees",
+    "haystack",
+    "hanging oil lamp"
+   ]
+  },
+  {
+   "name": "barn interior at night",
+   "where": "indoor",
+   "time": "night",
+   "description": "Wooden barn interior lit by a hanging kerosene lantern, filled with farming tools, sacks, and clay pots.",
+   "things_in_it": [
+    "wooden pillars",
+    "hanging lantern",
+    "shovels",
+    "jute sacks",
+    "hay"
+   ]
+  },
+  {
+   "name": "village assembly under banyan tree",
+   "where": "outdoor",
+   "time": "day",
+   "description": "Large open ground under a sprawling banyan tree with hanging aerial roots, near a pond, surrounded by mud houses and villagers.",
+   "things_in_it": [
+    "banyan tree",
+    "pond",
+    "mud houses",
+    "wooden chair"
+   ]
+  },
+  {
+   "name": "village house courtyard",
+   "where": "outdoor",
+   "time": "night",
+   "description": "Mud house exterior with decorated wall patterns, a lit doorway with a hanging lantern, and a bicycle parked nearby.",
+   "things_in_it": [
+    "mud wall with patterns",
+    "wooden door",
+    "hanging lantern",
+    "clay pots",
+    "bicycle"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "clay pot with coins",
+   "look": "brown terracotta pot filled with round gold coins",
+   "moves": "held, tilted, or falling"
+  },
+  {
+   "name": "jute sack",
+   "look": "rough beige fabric sack used for carrying items",
+   "moves": "dragged or carried over shoulder"
+  },
+  {
+   "name": "hanging kerosene lantern",
+   "look": "metal lantern with glass chimney, emitting yellow light",
+   "moves": "flickers"
+  },
+  {
+   "name": "farming sickle",
+   "look": "curved metal blade with a wooden handle",
+   "moves": "none"
+  },
+  {
+   "name": "paper notice",
+   "look": "off-white rectangular parchment pinned to wood",
+   "moves": "none"
+  }
+ ]
+}
